@@ -44,7 +44,7 @@ public:
         }
     }
 
-    static inline bool IsIDRecorded(uint32_t uniqueID) const
+    static inline bool IsIDRecorded(uint32_t uniqueID)
     {
         if (uniqueID >= mMaxAllowedUniqueID) {
             LOG_ERROR("Invalid id: " << uniqueID);
@@ -71,7 +71,7 @@ public:
         return mCardinality;
     }
 
-    inline void RecycleFileId(uint32_t uniqueId)
+    static inline void RecycleFileId(uint32_t uniqueId)
     {
         if (uniqueId >= mMaxAllowedUniqueID) {
             return;
@@ -84,8 +84,8 @@ public:
     }
 
 private:
-    static uint32_t mCardinality = 0;
-    static uint32_t mMaxAllowedUniqueID = 0;
+    static uint32_t mCardinality;
+    static uint32_t mMaxAllowedUniqueID;
     static std::atomic<bool> isInitialized;
     static std::vector<bool> mUsedFileUniqueIDs;
 };
@@ -121,7 +121,7 @@ public:
 
 private:
     static uint32_t mInitValue;
-    static uint32_t mMaxAllowedUniqueID;
+    static uint32_t maxAllowedUniqueID;
     static FileIdRecorderRef mFileIdRecorder;
     static std::atomic<uint32_t> mUniqueId;
     static std::mutex mMutex;

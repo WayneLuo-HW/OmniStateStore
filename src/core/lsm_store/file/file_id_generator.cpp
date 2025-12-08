@@ -17,14 +17,14 @@ namespace bss {
 
 uint32_t FileIdGenerator::mInitValue = 0;
 uint32_t FileIdGenerator::maxAllowedUniqueID = 0;
-FileIdGeneratorRef FileIdGenerator::mFileIdRecorder;
+FileIdRecorderRef FileIdGenerator::mFileIdRecorder;
 std::atomic<uint32_t> FileIdGenerator::mUniqueId = { 1 };
 std::mutex FileIdGenerator::mMutex;
 
 uint32_t FileIdRecorder::mCardinality = 0;
 uint32_t FileIdRecorder::mMaxAllowedUniqueID = 0;
 std::atomic<bool> FileIdRecorder::isInitialized { false };
-std::atomic<bool> FileIdRecorder::mUsedFileUniqueIDs;
+std::vector<bool> FileIdRecorder::mUsedFileUniqueIDs;
 
 FileIdRef FileIdGenerator::Generate()
 {

@@ -124,7 +124,7 @@ public:
         void PrintUsefulInfo() override
         {
             if (mPrev != nullptr) {
-                LOG_INFO("iterator size:" << mInputSortedRun->Size() << ", prev iterator info:");
+                LOG_INFO("iterators size:" << mInputSortedRun->Size() << ", prev iterator info:");
                 mPrev->PrintUsefulInfo();
             }
         }

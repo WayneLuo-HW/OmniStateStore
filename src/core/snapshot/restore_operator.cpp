@@ -60,12 +60,14 @@ BResult RestoreOperator::Restore(std::vector<PathRef> &restoredMetaPaths,
         inputView->Seek(dbMeta->GetStateIdOffset());
         mStateIdProvider->Restore(inputView, tableDescriptions);
     }
+
     // 3. 重新生成fileId.
     std::vector<SnapshotFileMappingRef> restoredLocalFileMappings;
     restoredLocalFileMappings.reserve(restoredDbMetas.size());
     for (const auto &restoredDbMeta : restoredDbMetas) {
         restoredLocalFileMappings.emplace_back(restoredDbMeta->GetLocalFileMapping());
     }
+
     std::unordered_map<std::string, uint32_t> restorePathFileIdMap;
     for (const auto &item : restoredLocalFileMappings) {
         CONTINUE_LOOP_AS_NULLPTR(item);
@@ -75,7 +77,7 @@ BResult RestoreOperator::Restore(std::vector<PathRef> &restoredMetaPaths,
             auto fileIdObj = mFileCacheFactory->GetLocalFileIdGenerator()->Generate();
             RETURN_ERROR_AS_NULLPTR(fileIdObj);
             fileInfo->SetFileId(fileIdObj->GetUniqueId());
-            restorePathFileIdMap.emplace(fileIdObj->GetFileName(), fileIdObj->GetUniqueId());
+            restorePathFileIdMap.emplace(fileInfo->GetFileName(), fileIdObj->GetUniqueId());
         }
     }
 
