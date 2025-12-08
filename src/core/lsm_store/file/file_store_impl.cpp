@@ -148,8 +148,11 @@ BResult LsmStore::FinishCompactionOutputFile(const CompactionProcessorRef &proce
         mFileCache->FinishBuilder(processor->mCurrentFileId, fileMetaData);
         processor->mOutputs.emplace_back(fileMetaData);
         processor->mFileBuilder = nullptr;
-        LOG_DEBUG("Finish compaction output file success, fileStoreSeqId:" << mSeqId << "." << "filename: "
-                                                        << PathTransform::ExtractFileName(processor->mCurrentFileName));
+        LOG_INFO("Finish compaction output file success, fileStoreSeqId:"
+                 << mSeqId << ", filename: " << PathTransform::ExtractFileName(processor->mCurrentFileName)
+                 << ", smallestKey:" << smallest->ToString() << ", largestKey:" << largest->ToString()
+                 << ", fileAddress:" << fileMetaData->GetFileAddress() << ", fileId:" << fileMetaData->GetFileId()
+                 << ", fileSize:" << fileMetaData->GetFileSize());
     }
     return BSS_OK;
 }
@@ -561,8 +564,12 @@ void LsmStore::CreateVersion(const FileMetaDataRef &fileMetaData)
     innerVersionBuilder->InternalRelease();
     LOG_INFO("Flush file store success, fileStoreSeqId:"
              << mSeqId << ", versionId:" << newVersion->GetVersionSeqId()
-             << ", fileAddress:" << fileMetaData->GetFileAddress() << ", fileSize:" << fileMetaData->GetFileSize()
-             << ", filePath:" << PathTransform::ExtractFileName(fileMetaData->GetIdentifier()));
+             << ", fileName:" << PathTransform::ExtractFileName(fileMetaData->GetIdentifier())
+             << ", smallestKey:" << fileMetaData->GetSmallest()->ToString()
+             << ", largestKey:" << fileMetaData->GetLargest()->ToString()
+             << ", fileAddress:" << fileMetaData->GetFileAddress()
+             << ", fileId:" << fileMetaData->GetFileId()
+             << ", fileSize:" << fileMetaData->GetFileSize());
 }
 
 uint64_t LsmStore::GetNextSeqNumber()
