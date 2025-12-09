@@ -130,14 +130,16 @@ BResult LsmStore::FinishCompactionOutputFile(const CompactionProcessorRef &proce
         FileBlockMetaRef fileBlockMeta;
         auto ret = processor->mFileBuilder->Finish(fileBlockMeta);
         RETURN_NOT_OK_NO_LOG(ret);
-        FullKeyRef smallest = (fileBlockMeta->GetStartKey() == nullptr) ?
-                                  nullptr :
-                                  FullKeyUtil::CopyInternalKey(fileBlockMeta->GetStartKey(), mMemManager,
-                                                               FileProcHolder::FILE_STORE_COMPACTION);
-        FullKeyRef largest = (fileBlockMeta->GetEndKey() == nullptr) ?
-                                 nullptr :
-                                 FullKeyUtil::CopyInternalKey(fileBlockMeta->GetEndKey(), mMemManager,
-                                                              FileProcHolder::FILE_STORE_COMPACTION);
+        RETURN_ERROR_AS_NULLPTR(fileBlockMeta->GetStartKey());
+        FullKeyRef smallest = FullKeyUtil::CopyInternalKey(fileBlockMeta->GetStartKey(), mMemManager,
+                                                           FileProcHolder::FILE_STORE_COMPACTION);
+        RETURN_ERROR_AS_NULLPTR(fileBlockMeta->GetEndKey());
+        FullKeyRef largest = FullKeyUtil::CopyInternalKey(fileBlockMeta->GetEndKey(), mMemManager,
+                                                          FileProcHolder::FILE_STORE_COMPACTION);
+        if (UNLIKELY(smallest == nullptr || largest == nullptr)) {
+            mFileCacheManager->DiscardFile(FileAddressUtil::GetFileAddressWithZeroOffset(processor->mCurrentFileId));
+            return BSS_ALLOC_FAIL;
+        }
         FileMetaData::BuilderRef builder = FileMetaData::NewBuilder();
         builder->Fill(smallest, largest, fileBlockMeta->GetFileSize(),
                       FileAddressUtil::GetFileAddressWithZeroOffset(processor->mCurrentFileId),
@@ -186,7 +188,7 @@ BResult LsmStore::AddEntry(const CompactionProcessorRef &compactionProcessor, co
 {
     if (compactionProcessor->mFileBuilder != nullptr &&
         compactionProcessor->mFileBuilder->IsStateChange(keyValue)) {
-        return FinishCompactionOutputFile(compactionProcessor);
+        RETURN_NOT_OK_NO_LOG(FinishCompactionOutputFile(compactionProcessor));
     }
     BResult ret = InitNewFileIfNecessary(compactionProcessor, holder);
     RETURN_NOT_OK_NO_LOG(ret);
@@ -476,17 +478,12 @@ BResult LsmStore::BuildLsmStoreFlushFile(const PQTableIteratorRef &iter, FileMet
     RETURN_ERROR_AS_NULLPTR(fileInfo);
     FileProcHolder holder = FileProcHolder::FILE_STORE_FLUSH;  // 标记该流程是Flush写流程
     auto fileBuilder = mFileCache->CreateBuilder(fileInfo->GetFilePath(), 0, holder);
-    Iterator_Result result;
     while (iter->HasNext()) {
         auto ret = fileBuilder->Add(iter->Next());
         if (UNLIKELY(ret != BSS_OK)) {
             mFileCacheManager->DiscardFile(FileAddressUtil::GetFileAddressWithZeroOffset(fileInfo->GetFileId()->Get()));
             return BSS_INNER_ERR;
         }
-    }
-    if (UNLIKELY(result == Iterator_Result_Failed)) {
-        mFileCacheManager->DiscardFile(FileAddressUtil::GetFileAddressWithZeroOffset(fileInfo->GetFileId()->Get()));
-        return BSS_INNER_ERR;
     }
 
     FileBlockMetaRef fileMeta;
