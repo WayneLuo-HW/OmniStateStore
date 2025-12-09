@@ -69,7 +69,7 @@ void FileIterator::PrintUsefulInfo()
 {
     LOG_INFO("fileName:" << PathTransform::ExtractFileName(mFileReader->GetFileMeta()->GetIdentifier())
                          << ", smallestKey:" << mFileReader->GetFileMeta()->GetSmallest()->ToString()
-                         << ", largest:" << mFileReader->GetFileMeta()->GetLargest()->ToString()
+                         << ", largestKey:" << mFileReader->GetFileMeta()->GetLargest()->ToString()
                          << ", fileAddress:" << mFileReader->GetFileMeta()->GetFileAddress()
                          << ", fileId:" << mFileReader->GetFileMeta()->GetFileId()
                          << ", fileSize:" << mFileReader->GetFileMeta()->GetFileSize());

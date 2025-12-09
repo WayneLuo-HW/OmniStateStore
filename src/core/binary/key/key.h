@@ -231,7 +231,7 @@ public:
     inline std::string ToString() const
     {
         std::ostringstream oss;
-        oss << "StateId: " << mStateId << ", HashCode: " << KeyHashCode()
+        oss << "StateId: " << mStateId << ", KeyHashCode: " << KeyHashCode()
             << ", KeyLen: " << mKeyLen << ", KeyData: [";
         if (UNLIKELY(mKeyData != nullptr)) {
             uint32_t printLen = std::min(NO_20, mKeyLen);

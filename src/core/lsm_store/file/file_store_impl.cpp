@@ -150,11 +150,11 @@ BResult LsmStore::FinishCompactionOutputFile(const CompactionProcessorRef &proce
         mFileCache->FinishBuilder(processor->mCurrentFileId, fileMetaData);
         processor->mOutputs.emplace_back(fileMetaData);
         processor->mFileBuilder = nullptr;
-        LOG_DEBUG("Finish compaction output file success, fileStoreSeqId:"
-                  << mSeqId << "filename: " << PathTransform::ExtractFileName(processor->mCurrentFileName)
-                  << ", smallestKey:" << smallest->ToString() << ", largestKey:" << largest->ToString()
-                  << ", fileAddress:" << fileMetaData->GetFileAddress() << ", fileId:" << fileMetaData->GetFileId()
-                  << ", fileSize:" << fileMetaData->GetFileSize());
+        LOG_INFO("Finish compaction output file success, fileStoreSeqId:"
+                 << mSeqId << ", filename: " << PathTransform::ExtractFileName(processor->mCurrentFileName)
+                 << ", smallestKey:" << smallest->ToString() << ", largestKey:" << largest->ToString()
+                 << ", fileAddress:" << fileMetaData->GetFileAddress() << ", fileId:" << fileMetaData->GetFileId()
+                 << ", fileSize:" << fileMetaData->GetFileSize());
     }
     return BSS_OK;
 }
@@ -166,12 +166,12 @@ void LsmStore::FinalizeVersionEdit(const CompactionProcessorRef &processor, std:
         editBuilder->DeleteFile(lvlInput->GetGroupRange(), processor->mCompaction->GetInputLevelId(),
                                 lvlInput->GetIdentifier());
     }
-    processor->mOutputSize.clear();
+
     for (auto &outputLvlInput : processor->mCompaction->GetOutputLevelInputs()) {
         editBuilder->DeleteFile(outputLvlInput->GetGroupRange(), processor->mCompaction->GetOutputLevelId(),
                                 outputLvlInput->GetIdentifier());
     }
-
+    processor->mOutputSize.clear();
     for (auto &output : processor->mOutputs) {
         if (!output->GetGroupRange()->Equals(mGroupRange)) {
             LOG_ERROR("New File should be current group range.");
@@ -364,7 +364,7 @@ BResult LsmStore::DoCompaction(const CompactionProcessorRef &processor)
     {
         std::lock_guard<std::mutex> lock(mMutex);  // 从versionSet中获取merge迭代器时需要加锁互斥.
         iterator = mVersionSet->MakeInputIterator(processor->mCompaction, mMemManager, holder, mTombstoneService);
-        std::string str = mTombstoneService == nullptr? "true" : "false";
+        std::string str = mTombstoneService == nullptr? "true": "false";
         LOG_INFO("LsmStore::DoCompaction tombstone service is null:" << str);
         RETURN_ERROR_AS_NULLPTR(iterator);
     }
