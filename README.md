@@ -101,3 +101,4 @@ rm -f BoostKit-omnistatestore_1.x.x_aarch64_xxx.tar.gz
 
 # 源码开放
 敬请期待
+测试
