@@ -106,6 +106,8 @@ public:
                          std::unordered_map<std::string, uint32_t> &restorePathFileIdMap,
                          std::vector<std::shared_ptr<TombstoneLevel>> levels, bool rescale);
 
+    void FinishRestore();
+
     BResult RestoreFileGroup(const FileInputViewRef &inputView,
                              std::unordered_map<std::string, uint32_t> &restorePathFileIdMap,
                              std::vector<TombstoneFileGroupRef> &groupVec,

@@ -56,6 +56,8 @@ public:
     BResult Restore(const FileInputViewRef &fileInputView,
         std::unordered_map<std::string, uint32_t> &restorePathFileIdMap, uint64_t restoreVersion,
         bool rescale);
+    
+    void FinishRestore();
 
     void TriggerSnapshot(uint64_t snapshotId, uint64_t blobStoreVersion, uint64_t seqId,
         BlobStoreSnapshotOperatorRef &blobStoreSnapshotOperator);

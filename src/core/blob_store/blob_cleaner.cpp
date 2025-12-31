@@ -30,6 +30,11 @@ BResult BlobCleaner::Restore(const FileInputViewRef &fileInputView,
     return mTombstoneFileManager->Restore(fileInputView, restorePathFileIdMap, restoreVersion, rescale);
 }
 
+void BlobCleaner::FinishRestore()
+{
+    mTombstoneFileManager->FinishRestore();
+}
+
 void BlobCleaner::TriggerSnapshot(uint64_t snapshotId, uint64_t blobStoreVersion, uint64_t seqId,
     BlobStoreSnapshotOperatorRef &blobStoreSnapshotOperator)
 {

@@ -245,6 +245,11 @@ public:
         return mIsTopLevel;
     }
 
+    inline void SetTopLevel(bool isTopLevel)
+    {
+        mIsTopLevel = isTopLevel;
+    }
+
     inline bool IsFull()
     {
         return LevelFileSize() >= mConfig->GetTombstoneLevelMaxSize(mLevel);
