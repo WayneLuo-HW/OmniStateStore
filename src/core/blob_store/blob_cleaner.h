@@ -64,6 +64,16 @@ public:
 
     bool TriggerCompaction();
 
+    bool IsSleeping() const
+    {
+        return mIsSleeping.load();
+    }
+
+    void ToSleeping()
+    {
+        mIsSleeping.store(true);
+    }
+
     bool IsClosed() const
     {
         return mIsClose.load();
@@ -73,6 +83,7 @@ public:
     {
         mIsClose.store(false);
         mIsCompacting.store(true);
+        mIsSleeping.store(false);
     }
 
     void StopTombstoneCompaction()
@@ -80,7 +91,7 @@ public:
         mIsClose.store(true);
         uint32_t times = NO_1;
         auto start = std::chrono::high_resolution_clock::now();
-        while (UNLIKELY(IsCompacting())) {
+        while (UNLIKELY(IsCompacting()) && !IsSleeping()) {
             if ((times++) % NO_100 == 0) {
                 auto end = std::chrono::high_resolution_clock::now();
                 auto duration = std::chrono::duration_cast<std::chrono::microseconds>(end - start);
@@ -143,6 +154,7 @@ private:
     MemManagerRef mMemManager = nullptr;
     std::atomic<bool> mIsClose{ false };
     std::atomic<bool> mIsCompacting{ false };
+    std::atomic<bool> mIsSleeping{ false };
     uint32_t mCompactionIntervalInSecond = 10;
     bool mEnableTombstone = false;
 };

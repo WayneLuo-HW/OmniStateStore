@@ -162,12 +162,16 @@ void BlobCleaner::DoCompaction()
     for (const auto &item : compactionFiles) {
         oss << item->GetBlobFileMeta()->ToString();
     }
-    oss << " new blob files:";
-    for (const auto &item : newBlobFileMetas) {
-        oss << item->ToString();
-    }
-    oss << " new tombstone files:";
+    oss << ", input tombstone files:";
     for (const auto &item : tombstoneFileSubVec->GetFileVec()) {
+        oss << item->GetFileMeta()->ToString();
+    }
+    oss << ", new blob files:";
+    for (const auto &item : result.first) {
+        oss << item->GetBlobFileMeta()->ToString();
+    }
+    oss << ", new tombstone files:";
+    for (const auto &item : result.second) {
         oss << item->GetFileMeta()->ToString();
     }
     std::string basicString = oss.str();
