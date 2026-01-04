@@ -404,5 +404,18 @@ uint64_t TombstoneFileManager::GetSnapshotVersion(uint64_t snapshotId)
     return it->second->GetVersion();
 }
 
+uint64_t TombstoneFileManager::CalTombstoneNum(uint64_t minBlobId)
+{
+    uint64_t tombstoneNum = 0;
+    for (const auto &pair : mLevel0) {
+        tombstoneNum += pair.second->CalTombstoneNum(minBlobId);
+    }
+
+    for (const auto &level : mHighLevels) {
+        tombstoneNum += level->CalTombstoneNum(minBlobId);
+    }
+    return tombstoneNum;
+}
+
 }  // namespace bss
 }  // namespace ock

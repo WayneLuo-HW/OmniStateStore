@@ -144,6 +144,8 @@ public:
     void ReleaseTombstoneSnapshot(uint64_t snapshotId);
 
     TombstoneServiceRef RegisterTombstoneService(const std::string &name);
+
+    double CalBlobSpaceWasteRate(uint64_t minBlobId);
 private:
     ConfigRef mConfig = nullptr;
     BlobFileGroupManagerRef mBlobFileGroupManager = nullptr;

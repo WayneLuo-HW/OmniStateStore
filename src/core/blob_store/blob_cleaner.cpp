@@ -11,9 +11,11 @@
 
 #include "blob_cleaner.h"
 
+#include "blob_Immutable_file_iterator.h"
 #include "blob_compaction_file_writer.h"
 #include "blob_file_group_manager.h"
 #include "blob_file_merging_iterator.h"
+#include "blob_file_meta_iterator.h"
 #include "blob_store.h"
 #include "tombstone/compaction_tombstone_file_runable.h"
 #include "tombstone/tombstone_file_manager.h"
@@ -90,8 +92,10 @@ bool BlobCleaner::TriggerCompaction()
         mTombstoneFileManager->CleanExpireTombstoneFile(minBlobId);
     }
     mTombstoneFileManager->TriggerCompaction();
-    if (mBlobFileManager->GetFileSize() > mConfig->GetBlobMinCompactionThreshold()) {
+    double blobSpaceWasteRate = CalBlobSpaceWasteRate(minBlobId);
+    if (mBlobFileManager->GetFileSize() > mConfig->GetBlobMinCompactionThreshold() && blobSpaceWasteRate > 3.0F) {
         DoCompaction();
+        mBlobFileManager->CleanDeleteFiles();
     }
     return true;
 }
@@ -314,6 +318,64 @@ TombstoneServiceRef BlobCleaner::RegisterTombstoneService(const std::string &nam
         return mTombstoneFileManager->AddLevel0(name);
     }
     return nullptr;
+}
+
+double BlobCleaner::CalBlobSpaceWasteRate(uint64_t minBlobId)
+{
+    uint64_t totalTombstoneNum = mTombstoneFileManager->CalTombstoneNum(minBlobId);
+    uint64_t totalValidBlobNum = 0;
+    uint64_t totalBlobNumBelongKeyGroupRange = 0;
+    uint64_t totalBlobNum = 0;
+    auto blobFileIterator = std::make_shared<BlobFileIterator>();
+    BResult result = blobFileIterator->Init(mBlobFileGroupManager->GetBlobFileGroupManager());
+    if (result != BSS_OK) {
+        return 1.0F;
+    }
+    while (blobFileIterator->HasNext()) {
+        float expiredRadio = 0.0F;
+        BlobImmutableFileRef blobFile = blobFileIterator->Next();
+        CONTINUE_LOOP_AS_NULLPTR(blobFile);
+        auto blobFileMeta = blobFile->GetBlobFileMeta();
+        CONTINUE_LOOP_AS_NULLPTR(blobFileMeta);
+        if (blobFileMeta->GetMiniExpireTime() != 0 && blobFileMeta->GetMaxExpireTime() != 0) {
+            uint64_t currentTime = TimeStampUtil::GetCurrentTime();
+            if (currentTime < blobFileMeta->GetMinExpireTime()) {
+                expiredRadio = 0.0F;
+            } else if (currentTime > blobFileMeta->GetMaxExpireTime()) {
+                expiredRadio = 1.0F;
+            } else {
+                expiredRadio = static_cast<float>(currentTime - blobFileMeta->GetMinExpireTime()) /
+                    static_cast<float>(blobFileMeta->GetMaxExpireTime() - blobFileMeta->GetMinExpireTime());
+            }
+        }
+        auto validGroupRange = blobFileMeta->GetValidGroupRange();
+        CONTINUE_LOOP_AS_NULLPTR(validGroupRange);
+        auto coveredGroupRange = blobFileMeta->GetCoveredGroupRange();
+        CONTINUE_LOOP_AS_NULLPTR(coveredGroupRange);
+        float keyGroupValidRadio = static_cast<float>(validGroupRange->GetKeyGroupRangeSize()) /
+            static_cast<float>(coveredGroupRange->GetKeyGroupRangeSize());
+            uint32_t blobNum = blobFileMeta->GetBlobNum();
+        totalValidBlobNum +=
+            static_cast<uint64_t>(static_cast<float>(blobNum) * keyGroupValidRadio * (1 - expiredRadio));
+        totalBlobNumBelongKeyGroupRange += static_cast<uint64_t>(static_cast<float>(blobNum) * keyGroupValidRadio);
+        totalBlobNum += blobNum;
+    }
+    if (totalBlobNumBelongKeyGroupRange == 0) {
+        totalTombstoneNum = 0;
+    } else {
+        totalTombstoneNum = std::min(totalTombstoneNum, totalBlobNumBelongKeyGroupRange - 1);
+    }
+    uint64_t tmp = 1;
+    totalValidBlobNum = std::max(tmp, totalValidBlobNum);
+    double blobSpaceWasteRate = (static_cast<float>(totalBlobNum) /
+        static_cast<float>(totalValidBlobNum) * (1.0F - static_cast<float>(totalTombstoneNum) /
+        static_cast<float>(totalBlobNumBelongKeyGroupRange)));
+    LOG_DEBUG("Blob cleaner cal blob space waste rate, totalBlobNum: " << totalBlobNum
+        << ", totalBlobNumBelongKeyGroupRange: " <<  totalBlobNumBelongKeyGroupRange
+        << ", totalTombstoneNum: " << totalTombstoneNum
+        << ", totalValidBlobNum: " << totalValidBlobNum
+        << ", blobSpaceWasteRate: " << blobSpaceWasteRate);
+    return blobSpaceWasteRate;
 }
 
 void BlobCleaner::ReleaseTombstoneSnapshot(uint64_t snapshotId)

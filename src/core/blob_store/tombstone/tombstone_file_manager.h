@@ -137,6 +137,7 @@ public:
 
     uint64_t GetSnapshotVersion(uint64_t snapshotId);
 
+    uint64_t CalTombstoneNum(uint64_t minBlobId)
 private:
     ConfigRef mConfig;
     FileCacheManagerRef mFileCacheManager = nullptr;
