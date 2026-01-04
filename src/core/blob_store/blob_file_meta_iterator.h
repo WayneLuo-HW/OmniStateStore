@@ -57,10 +57,12 @@ class BlobFileIterator : public Iterator<BlobImmutableFileRef> {
         BlobFileGroupRef mCurrentFileGroup = nullptr;
     };
 public:
-    Bresult Init(const BlobFileGroupManagerRef &blobFileGroupManager)
+    BResult Init(const BlobFileGroupManagerRef &blobFileGroupManager)
     {
         auto copyBlobFileGroupManager = blobFileGroupManager->DeepCopy(UINT64_MAX);
-        RETURN_ERROR_AS_NULLPTR(copyBlobFileGroupManager);
+        if (copyBlobFileGroupManager == nullptr) {
+            return BSS_INNER_RETRY;
+        }
         mFileGroupIterator = std::make_shared<BlobFileGroupIterator>(copyBlobFileGroupManager);
         if (mFileGroupIterator->HasNext()) {
             BlobFileGroupRef currentFileGroup = mFileGroupIterator->Next();

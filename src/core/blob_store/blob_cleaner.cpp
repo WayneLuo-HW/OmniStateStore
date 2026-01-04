@@ -11,7 +11,6 @@
 
 #include "blob_cleaner.h"
 
-#include "blob_Immutable_file_iterator.h"
 #include "blob_compaction_file_writer.h"
 #include "blob_file_group_manager.h"
 #include "blob_file_merging_iterator.h"
@@ -93,7 +92,8 @@ bool BlobCleaner::TriggerCompaction()
     }
     mTombstoneFileManager->TriggerCompaction();
     double blobSpaceWasteRate = CalBlobSpaceWasteRate(minBlobId);
-    if (mBlobFileManager->GetFileSize() > mConfig->GetBlobMinCompactionThreshold() && blobSpaceWasteRate > 3.0F) {
+    if (mBlobFileManager->GetFileSize() > mConfig->GetBlobMinCompactionThreshold() &&
+        blobSpaceWasteRate > mConfig->GetBlobMaxSpaceAmplificationRatio()) {
         DoCompaction();
         mBlobFileManager->CleanDeleteFiles();
     }
@@ -327,24 +327,24 @@ double BlobCleaner::CalBlobSpaceWasteRate(uint64_t minBlobId)
     uint64_t totalBlobNumBelongKeyGroupRange = 0;
     uint64_t totalBlobNum = 0;
     auto blobFileIterator = std::make_shared<BlobFileIterator>();
-    BResult result = blobFileIterator->Init(mBlobFileGroupManager->GetBlobFileGroupManager());
+    BResult result = blobFileIterator->Init(mBlobFileManager->GetBlobFileGroupManager());
     if (result != BSS_OK) {
         return 1.0F;
     }
     while (blobFileIterator->HasNext()) {
-        float expiredRadio = 0.0F;
+        float expiredRatio = 0.0F;
         BlobImmutableFileRef blobFile = blobFileIterator->Next();
         CONTINUE_LOOP_AS_NULLPTR(blobFile);
         auto blobFileMeta = blobFile->GetBlobFileMeta();
         CONTINUE_LOOP_AS_NULLPTR(blobFileMeta);
-        if (blobFileMeta->GetMiniExpireTime() != 0 && blobFileMeta->GetMaxExpireTime() != 0) {
+        if (blobFileMeta->GetMinExpireTime() != 0 && blobFileMeta->GetMaxExpireTime() != 0) {
             uint64_t currentTime = TimeStampUtil::GetCurrentTime();
             if (currentTime < blobFileMeta->GetMinExpireTime()) {
-                expiredRadio = 0.0F;
+                expiredRatio = 0.0F;
             } else if (currentTime > blobFileMeta->GetMaxExpireTime()) {
-                expiredRadio = 1.0F;
+                expiredRatio = 1.0F;
             } else {
-                expiredRadio = static_cast<float>(currentTime - blobFileMeta->GetMinExpireTime()) /
+                expiredRatio = static_cast<float>(currentTime - blobFileMeta->GetMinExpireTime()) /
                     static_cast<float>(blobFileMeta->GetMaxExpireTime() - blobFileMeta->GetMinExpireTime());
             }
         }
@@ -352,12 +352,12 @@ double BlobCleaner::CalBlobSpaceWasteRate(uint64_t minBlobId)
         CONTINUE_LOOP_AS_NULLPTR(validGroupRange);
         auto coveredGroupRange = blobFileMeta->GetCoveredGroupRange();
         CONTINUE_LOOP_AS_NULLPTR(coveredGroupRange);
-        float keyGroupValidRadio = static_cast<float>(validGroupRange->GetKeyGroupRangeSize()) /
+        float keyGroupValidRatio = static_cast<float>(validGroupRange->GetKeyGroupRangeSize()) /
             static_cast<float>(coveredGroupRange->GetKeyGroupRangeSize());
-            uint32_t blobNum = blobFileMeta->GetBlobNum();
+        uint32_t blobNum = blobFileMeta->GetBlobNum();
         totalValidBlobNum +=
-            static_cast<uint64_t>(static_cast<float>(blobNum) * keyGroupValidRadio * (1 - expiredRadio));
-        totalBlobNumBelongKeyGroupRange += static_cast<uint64_t>(static_cast<float>(blobNum) * keyGroupValidRadio);
+            static_cast<uint64_t>(static_cast<float>(blobNum) * keyGroupValidRatio * (1 - expiredRatio));
+        totalBlobNumBelongKeyGroupRange += static_cast<uint64_t>(static_cast<float>(blobNum) * keyGroupValidRatio);
         totalBlobNum += blobNum;
     }
     if (totalBlobNumBelongKeyGroupRange == 0) {
