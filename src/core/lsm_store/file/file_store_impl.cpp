@@ -543,7 +543,7 @@ bool LsmStore::FindKeyInOtherLevels(const Key &key, uint32_t level, std::vector<
     return false;
 }
 
-BResult LsmStore::BuildLsmStoreFlushFile(const PQTableIteratorRef &iter, FileMetaDataRef &fileMetaData)
+BResult LsmStore::BuildLsmStoreFlushFile(const PQTableIteratorRef &iter, FileMetaDataRef &fileMetaData, bool &flag)
 {
     FileInfoRef fileInfo = mFileCacheManager->AllocateFile(mFileDirectory, FileName::CreateFileName);
     RETURN_ERROR_AS_NULLPTR(fileInfo);
@@ -566,6 +566,13 @@ BResult LsmStore::BuildLsmStoreFlushFile(const PQTableIteratorRef &iter, FileMet
             mFileCacheManager->DiscardFile(FileAddressUtil::GetFileAddressWithZeroOffset(fileInfo->GetFileId()->Get()));
             return BSS_INNER_ERR;
         }
+        flag = true;
+    }
+
+    if (!flag) {
+        LOG_WARN("All data type is delete, lower level does not have the same key, skipped for current flush.");
+        mFileCacheManager->DiscardFile(FileAddressUtil::GetFileAddressWithZeroOffset(fileInfo->GetFileId()->Get()));
+        return BSS_OK;
     }
 
     FileBlockMetaRef fileMeta;
@@ -596,8 +603,13 @@ BResult LsmStore::Put(const PQTableIteratorRef &iterator)
 {
     // create file builder.
     FileMetaDataRef fileMetaData = nullptr;
-    auto result = BuildLsmStoreFlushFile(iterator, fileMetaData);
+    bool flag = false;
+    auto result = BuildLsmStoreFlushFile(iterator, fileMetaData, flag);
     RETURN_NOT_OK_NO_LOG(result);
+    // 当前淘汰的数据全为Delete，且下层没有相同重复key，无需继续淘汰
+    if (!flag) {
+        return BSS_OK;
+    }
     CreateVersion(fileMetaData);
     return BSS_OK;
 }
