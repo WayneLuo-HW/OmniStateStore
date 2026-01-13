@@ -24,7 +24,7 @@ namespace bss {
 
 #pragma pack(1)
 /**
- * The data structure of the key in the memory of the fresh table
+ * The data structure of the key in the memory of the fresh table.
  */
 struct FreshIndexNode {
 private:
