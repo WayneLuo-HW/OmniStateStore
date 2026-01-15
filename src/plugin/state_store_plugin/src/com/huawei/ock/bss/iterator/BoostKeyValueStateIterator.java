@@ -43,7 +43,7 @@ public class BoostKeyValueStateIterator implements KeyValueStateIterator {
     private SingleStateIterator currentIterator;
 
     public BoostKeyValueStateIterator(List<SingleStateIterator> keyGroupStateIterators, KeyGroupRange keyGroupRange,
-                                      int keyGroupPrefixBytes) {
+        int keyGroupPrefixBytes) {
         this.keyGroupIterator = keyGroupRange.iterator();
         this.keyGroupComparator = (o1, o2) -> compareKeyGroupsForByteArrays(o1.key(), o2.key(), keyGroupPrefixBytes);
 
@@ -65,7 +65,7 @@ public class BoostKeyValueStateIterator implements KeyValueStateIterator {
         }
 
         LOG.info("Succeed to build BoostKeyValueStateIterator, iterator num:{}",
-                currentIterator == null ? 0 : iteratorHeap.size() + 1);
+            currentIterator == null ? 0 : iteratorHeap.size() + 1);
     }
 
     @Override
@@ -81,7 +81,7 @@ public class BoostKeyValueStateIterator implements KeyValueStateIterator {
                 iteratorHeap.offer(currentIterator);
                 currentIterator = iteratorHeap.remove();
                 newState = previousIterator.isHeapPQState() != currentIterator.isHeapPQState()
-                        || previousStateId != currentIterator.kvStateId();
+                    || previousStateId != currentIterator.kvStateId();
                 newKeyGroup = previousKeyGroup != currentIterator.keyGroup();
             } else {
                 newState = previousStateId != currentIterator.kvStateId();

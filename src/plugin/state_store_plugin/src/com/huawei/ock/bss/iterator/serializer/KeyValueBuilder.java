@@ -36,10 +36,8 @@ public class KeyValueBuilder<K> {
 
     private final BinaryDataBuilder<K> binaryDataBuilder;
 
-    private final Map<String, FullBoostSnapshotResources.KvMetaData> kvStateMetaDataMap;
-
     public KeyValueBuilder(int totalKeyGroups, TypeSerializer<K> keySerializer,
-                           Map<String, FullBoostSnapshotResources.KvMetaData> kvStateMetaDataMap) {
+        Map<String, FullBoostSnapshotResources.KvMetaData> kvStateMetaDataMap) {
         this.kvStateMetaDataMap = kvStateMetaDataMap;
         this.binaryDataBuilder = new BinaryDataBuilder<>(keySerializer, totalKeyGroups);
     }
@@ -53,7 +51,7 @@ public class KeyValueBuilder<K> {
      */
     @Nullable
     public BoostSortedKeyValueIterator.KeyValueItem buildKeyValueItem(BinaryKeyValueItem binaryKeyValueItem)
-            throws IOException {
+        throws IOException {
         if (binaryKeyValueItem == null) {
             throw new BSSRuntimeException("binaryKeyValueItem is null.");
         }
@@ -80,8 +78,8 @@ public class KeyValueBuilder<K> {
         byte[] key = buildKey(binaryKeyValueItem, stateType, metaInfo);
         binaryValue = buildValue(binaryValue, stateType, metaInfo);
 
-        return new BoostSortedKeyValueIterator().KeyValueItem(binaryKeyValueItem.getKeyGroup(), kvMetaData.stateId, key,
-                binaryValue);
+        return new BoostSortedKeyValueIterator.KeyValueItem(binaryKeyValueItem.getKeyGroup(), kvMetaData.stateId, key,
+            binaryValue);
     }
 
     private byte[] buildKey(BinaryKeyValueItem binaryKeyValueItem, BoostStateType stateType,

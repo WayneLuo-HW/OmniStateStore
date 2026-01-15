@@ -15,7 +15,7 @@ import java.io.IOException;
 
 import javax.annotation.Nullable;
 
-public class BoostSortedKeyValueIterator<K> implements SingleStateIterator {
+public final class BoostSortedKeyValueIterator<K> implements SingleStateIterator {
     private static final Logger LOG = LoggerFactory.getLogger(BoostSortedKeyValueIterator.class);
 
     private final SavepointDBResult savepointDBResult;
@@ -31,7 +31,7 @@ public class BoostSortedKeyValueIterator<K> implements SingleStateIterator {
     private KeyGroupRange keyGroupRange;
 
     public BoostSortedKeyValueIterator(SavepointDBResult savepointDBResult, KeyValueBuilder<K> keyValueBuilder,
-                                       KeyGroupRange keyGroupRange) throws IOException {
+        KeyGroupRange keyGroupRange) throws IOException {
         this.savepointDBResult = savepointDBResult;
         this.keyValueBuilder = keyValueBuilder;
         this.isValid = false;

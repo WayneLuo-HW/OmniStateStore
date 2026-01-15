@@ -52,10 +52,10 @@ public final class BoostQueueIterator implements SingleStateIterator {
     private int currentKeyGroup;
 
     public BoostQueueIterator(
-            HeapPriorityQueueStateSnapshot<?> queuesSnapshot,
-            KeyGroupRange keyGroupRange,
-            int keyGroupPrefixBytes,
-            int kvStateId) {
+        HeapPriorityQueueStateSnapshot<?> queuesSnapshot,
+        KeyGroupRange keyGroupRange,
+        int keyGroupPrefixBytes,
+        int kvStateId) {
         this.queueSnapshot = queuesSnapshot;
         this.elementSerializer = castToType(queuesSnapshot.getMetaInfo().getElementSerializer());
         this.keyGroupRangeIterator = keyGroupRange.iterator();
@@ -76,7 +76,7 @@ public final class BoostQueueIterator implements SingleStateIterator {
     }
 
     @Override
-    public void next() throws IOException {
+    public void next() {
         try {
             if (!elementsForKeyGroup.hasNext()) {
                 boolean hasElement = moveToNextNonEmptyKeyGroup();
@@ -143,7 +143,8 @@ public final class BoostQueueIterator implements SingleStateIterator {
     }
 
     @Override
-    public void seek(int keyGroup) throws IOException {
+    public void seek(int keyGroup) throws Exception {
+
     }
 
     @Override
@@ -157,6 +158,5 @@ public final class BoostQueueIterator implements SingleStateIterator {
     }
 
     @Override
-    public void close() {
-    }
+    public void close() {}
 }

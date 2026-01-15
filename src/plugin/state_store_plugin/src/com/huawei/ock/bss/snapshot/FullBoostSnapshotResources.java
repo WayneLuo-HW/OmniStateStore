@@ -115,15 +115,18 @@ public class FullBoostSnapshotResources<K> implements FullSnapshotResources<K> {
     public KeyValueStateIterator createKVStateIterator() throws IOException {
         if (this.isIteratorCreated.compareAndSet(false, true)) {
             KeyValueBuilder<K> keyValueBuilder =
-                    new KeyValueBuilder<>(toKeyGroupNum, keySerializer, kvStateMetaDataMap);
+                new KeyValueBuilder<>(toKeyGroupNum, keySerializer, kvStateMetaDataMap);
+
             List<SingleStateIterator> iterators = new ArrayList<>(pqMetaDataMap.size() + kvStateMetaDataMap.size());
+
             BoostSortedKeyValueIterator<K> keyValueIterator =
-                    new BoostSortedKeyValueIterator(savepointDBResult, keyValueBuilder, keyGroupRange);
+                new BoostSortedKeyValueIterator<>(savepointDBResult, keyValueBuilder, keyGroupRange);
             iterators.add(keyValueIterator);
+
             for (PqMetaData metaData : pqMetaDataMap.values()) {
                 BoostQueueIterator pqIterator =
-                        new BoostQueueIterator(metaData.stateSnapshot, keyGroupRange, keyGroupPrefixBytes,
-                                metaData.stateId);
+                    new BoostQueueIterator(metaData.stateSnapshot, keyGroupRange, keyGroupPrefixBytes,
+                        metaData.stateId);
                 iterators.add(pqIterator);
             }
             return new BoostKeyValueStateIterator(iterators, this.keyGroupRange, keyGroupPrefixBytes);
