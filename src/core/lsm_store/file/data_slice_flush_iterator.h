@@ -47,7 +47,7 @@ public:
                 return result;
             }
         }
-        result = (mCurrentKV == mCurrentKVList.end()) ? Iterator_Result_End:Iterator_Result_Continue;
+        result = (mCurrentKV == mCurrentKVList.end()) ? Iterator_Result_End : Iterator_Result_Continue;
         return result;
     }
 
@@ -62,7 +62,8 @@ public:
         if (mForSavepoint) {
             // need to filter keyGroup for savepoint
             mKeyGroupFilter = [this](const KeyValueRef &keyValue) -> bool {
-                uint32_t keyGroup = keyValue->key.KeyHashCode() % mMaxParallelism;
+                uint32_t keyGroup = KeyGroupUtil::ComputeKeyGroupForKeyHash(keyValue->key.KeyHashCode(),
+                                                                            mMaxParallelism);
                 if (keyGroup < mStart || keyGroup > mEnd) {
                     return true;
                 }
