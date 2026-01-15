@@ -66,7 +66,7 @@ BResult AbstractTable::Init(const FreshTableRef &freshTable, const SliceTableMan
 uint16_t AbstractTable::GetStateId(uint32_t &keyHashCode)
 {
     uint32_t keyGroupIndex = keyHashCode % mDescription->GetMaxParallelism();
-    // 先计算stateId， 再修改hash，避免修改hash影响计算stateId
+    // 先计算stateId，再修改hash，避免修改hash影响计算stateId
     KeyGroupUtil::SetKeyGroup(keyHashCode, keyGroupIndex, mDescription->GetMaxParallelism());
     return mStateIdHelper->GetStateId(keyGroupIndex);
 }
@@ -112,7 +112,7 @@ BResult KVTable::Put(uint32_t keyHashCode, const BinaryData &priKey, const Binar
 BResult KVTable::Get(uint32_t hashCode, const BinaryData &key, BinaryData &value)
 {
     uint16_t stateId = GetStateId(hashCode);
-    QueryKey queryKey(stateId, hashCode, priKey);
+    QueryKey queryKey(stateId, hashCode, key);
     Value result;
 
     // 1. 从FreshTable中读取value.

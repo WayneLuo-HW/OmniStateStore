@@ -30,12 +30,11 @@ public:
     static inline void SetKeyGroup(uint32_t &keyHashCode, uint32_t keyGroup, uint32_t maxParallelism)
     {
         if (LIKELY(maxParallelism < 129)) {
-            keyHashCode = (keyHashCode & 0x00FFFFFF) | ((keyGroup & 0XFF) << 24);
+            keyHashCode = (keyHashCode & 0x00FFFFFF) | ((keyGroup & 0xFF) << 24);
         } else {
             keyHashCode = (keyHashCode & 0x0000FFFF) | ((keyGroup & 0xFFFF) << 16);
         }
     }
-
 };
 }  // namespace bss
 }  // namespace ock

@@ -24,8 +24,9 @@ class SliceKVIterator {
 public:
     SliceKVIterator(const IteratorRef<std::vector<DataSliceRef>> &dataSliceVectorIterator,
                     const MemManagerRef &memManager, TombstoneServiceRef tombstoneService = nullptr)
-        : mDataSliceVectorIterator(dataSliceVectorIterator), mMemManager(memManager),
-        mTombstoneService(tombstoneService)
+        : mDataSliceVectorIterator(dataSliceVectorIterator),
+		  mMemManager(memManager),
+		  mTombstoneService(tombstoneService)
     {
         mCurrentKV = mCurrentKVList.end();
         mStart = mMemManager->GetConfig()->mStartGroup;
