@@ -15,6 +15,7 @@ import com.huawei.ock.bss.OckDBKeyedStateBackend;
 import com.huawei.ock.bss.common.BoostStateDB;
 
 import org.apache.flink.api.common.typeutils.TypeSerializer;
+import org.apache.flink.runtime.checkpoint.filemerging.FileMergingSnapshotManager;
 import org.apache.flink.runtime.state.CheckpointStreamFactory;
 import org.apache.flink.runtime.state.DirectoryStateHandle;
 import org.apache.flink.runtime.state.IncrementalKeyedStateHandle;
@@ -48,7 +49,7 @@ import javax.annotation.Nullable;
  * @param <K> key
  * @since BeiMing 25.0.T1
  */
-public abstract class BoostSnapshotStrategyBase<K> extends AbstractBoostSnapshotStrategy<K> {
+public abstract class BoostSnapshotStrategyBase<K> extends com.huawei.ock.bss.snapshot.AbstractBoostSnapshotStrategy<K> {
     /**
      * EMPTY_PREVIOUS_SNAPSHOT
      */
@@ -119,7 +120,10 @@ public abstract class BoostSnapshotStrategyBase<K> extends AbstractBoostSnapshot
                 // it will be replaced by the original handle from the shared state registry
                 // (created from a previous checkpoint).
                 return Optional.of(
-                    new PlaceholderStreamStateHandle(handle.getStreamStateHandleID(), handle.getStateSize()));
+                    new PlaceholderStreamStateHandle(
+                        handle.getStreamStateHandleID(), 
+                        handle.getStateSize(),
+                        FileMergingSnapshotManager.isFileMergingHandle(handle)));
             } else {
                 // Don't use any uploaded but not confirmed handles because they might be deleted
                 // (by TM) if the previous checkpoint failed. See FLINK-25395

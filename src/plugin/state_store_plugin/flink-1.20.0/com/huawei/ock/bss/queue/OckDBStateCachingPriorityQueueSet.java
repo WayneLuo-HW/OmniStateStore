@@ -24,7 +24,7 @@ import org.apache.flink.runtime.state.CompositeKeySerializationUtils;
 import org.apache.flink.runtime.state.InternalPriorityQueue;
 import org.apache.flink.runtime.state.KeyExtractorFunction;
 import org.apache.flink.runtime.state.heap.HeapPriorityQueueElement;
-import org.apache.flink.shaded.guava30.com.google.common.primitives.UnsignedBytes;
+import org.apache.flink.shaded.guava31.com.google.common.primitives.UnsignedBytes;
 import org.apache.flink.util.CloseableIterator;
 import org.apache.flink.util.MathUtils;
 import org.slf4j.Logger;

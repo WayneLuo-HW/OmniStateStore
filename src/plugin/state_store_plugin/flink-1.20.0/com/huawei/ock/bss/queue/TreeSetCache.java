@@ -11,7 +11,7 @@
 
 package com.huawei.ock.bss.queue;
 
-import org.apache.flink.shaded.guava30.com.google.common.primitives.UnsignedBytes;
+import org.apache.flink.shaded.guava31.com.google.common.primitives.UnsignedBytes;
 import org.apache.flink.util.Preconditions;
 
 import java.util.Iterator;

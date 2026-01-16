@@ -119,8 +119,8 @@ public class BoostIncrementalRestoreOperation<K> extends AbstractBoostIncrementa
             throw new BSSRuntimeException("transferRemoteStateToLocalDirectory caught exception", e);
         }
         return new IncrementalLocalKeyedStateHandle(remoteKeyedStateHandle.getBackendIdentifier(),
-            remoteKeyedStateHandle.getCheckpointId(), new DirectoryStateHandle(restoreLocalPath),
-            remoteKeyedStateHandle.getKeyGroupRange(), remoteKeyedStateHandle.getMetaStateHandle(),
+            remoteKeyedStateHandle.getCheckpointId(), new DirectoryStateHandle(restoreLocalPath, 1),
+            remoteKeyedStateHandle.getKeyGroupRange(), remoteKeyedStateHandle.getMetaDataStateHandle(),
             remoteKeyedStateHandle.getSharedState());
     }
 }

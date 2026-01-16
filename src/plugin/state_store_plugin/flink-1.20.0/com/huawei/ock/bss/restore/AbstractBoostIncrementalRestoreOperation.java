@@ -225,7 +225,7 @@ public abstract class AbstractBoostIncrementalRestoreOperation<K> extends Abstra
         boolean isNewjob = false;
         try {
             // FSDataInputStream
-            inputStream = localKeyedStateHandle.getMetaDataState().openInputStream();
+            inputStream = localKeyedStateHandle.getMetaDataStateHandle().openInputStream();
             cancelStreamRegistry.registerCloseable(inputStream);
             // DataInputViewStreamWrapper
             DataInputViewStreamWrapper inputView = new DataInputViewStreamWrapper(inputStream);
@@ -426,7 +426,7 @@ public abstract class AbstractBoostIncrementalRestoreOperation<K> extends Abstra
                 return;
             }
             // seek到pqStatePos位置
-            inputStream.seek(stateHandle.getMetaDataState().getStateSize() - 8L * (numberOfKeyGroups + 2));
+            inputStream.seek(stateHandle.getMetaDataStateHandle().getStateSize() - 8L * (numberOfKeyGroups + 2));
             long pqStatePos = inputView.readLong();
             Map<Short, String> pqStateMap = new HashMap<>(numTimerState);
             long[] keyGroupRangeOffsets = new long[numberOfKeyGroups];

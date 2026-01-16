@@ -33,7 +33,7 @@ import org.apache.flink.runtime.state.KeyGroupRange;
 import org.apache.flink.runtime.state.KeyedBackendSerializationProxy;
 import org.apache.flink.runtime.state.KeyedStateHandle;
 import org.apache.flink.runtime.state.LocalRecoveryConfig;
-import org.apache.flink.runtime.state.LocalRecoveryDirectoryProvider;
+import org.apache.flink.runtime.state.LocalSnapshotDirectoryProvider;
 import org.apache.flink.runtime.state.RegisteredStateMetaInfoBase;
 import org.apache.flink.runtime.state.SnapshotDirectory;
 import org.apache.flink.runtime.state.SnapshotResources;
@@ -309,7 +309,7 @@ public abstract class AbstractBoostSnapshotStrategy<K> implements CheckpointList
 
     private SnapshotDirectory prepareLocalSnapshotDirectory(long checkpointID) throws IOException {
         if (localRecoveryConfig.isLocalRecoveryEnabled()) {
-            LocalRecoveryDirectoryProvider directoryProvider = localRecoveryConfig.getLocalStateDirectoryProvider()
+            LocalSnapshotDirectoryProvider directoryProvider = localRecoveryConfig.getLocalStateDirectoryProvider()
                 .orElseThrow(LocalRecoveryConfig.localRecoveryNotEnabled());
             File dir = directoryProvider.subtaskSpecificCheckpointDirectory(checkpointID);
 

@@ -268,6 +268,8 @@ public class BoostIncrementalSnapshotStrategy<K> extends BoostSnapshotStrategyBa
             final List<HandleAndLocalPath> sstFiles = new ArrayList<>();
             // Handles to the misc files in the current snapshot will go here
             final List<HandleAndLocalPath> miscFiles = new ArrayList<>();
+            // 可复用的句柄，对应上层文件合并机制
+            final List<StreamStateHandle> reusedHandle = new ArrayList<>();
             try {
                 // 将元数据写入一个checkpoint专用流
                 metaStateHandle = materializeMetaData(jobID, closeableRegistry, tmpResourcesRegistry, snapshotResources,
@@ -287,7 +289,8 @@ public class BoostIncrementalSnapshotStrategy<K> extends BoostSnapshotStrategyBa
                     uploadStartTime = System.currentTimeMillis();
                 }
                 // 将上面的流中的数据传输给flink
-                checkpointSize += uploadSnapshotFiles(sstFiles, miscFiles, closeableRegistry, tmpResourcesRegistry);
+                checkpointSize += uploadSnapshotFiles(sstFiles, miscFiles, closeableRegistry, tmpResourcesRegistry,
+                    reusedHandle);
                 if (snapshotMetric != null) {
                     snapshotMetric.setUploadTime(System.currentTimeMillis() - uploadStartTime);
                 }
@@ -309,6 +312,10 @@ public class BoostIncrementalSnapshotStrategy<K> extends BoostSnapshotStrategyBa
             } finally {
                 if (!completed) {
                     cleanupIncompleteSnapshot(tmpResourcesRegistry, localBackupDirectory);
+                } else {
+                    // Report the reuse of state handle to stream factory, which is essential for
+                    // file merging mechanism.
+                    checkpointStreamFactory.reusePreviousStateHandle(reusedHandle);
                 }
                 LOG.debug("Async checkpoint success, checkpointId:{}.", checkpointId);
             }
@@ -316,7 +323,7 @@ public class BoostIncrementalSnapshotStrategy<K> extends BoostSnapshotStrategyBa
 
         private long uploadSnapshotFiles(@Nonnull List<HandleAndLocalPath> sstFiles,
             @Nonnull List<HandleAndLocalPath> miscFiles, @Nonnull CloseableRegistry snapshotCloseableRegistry,
-            @Nonnull CloseableRegistry tmpResourcesRegistry)
+            @Nonnull CloseableRegistry tmpResourcesRegistry, @Nonnull List<StreamStateHandle> reusedHandle)
             throws Exception {
             if (!localBackupDirectory.exists()) {
                 throw new BSSRuntimeException("Failed to get localBackupDirectory, does not exist.");
@@ -336,6 +343,8 @@ public class BoostIncrementalSnapshotStrategy<K> extends BoostSnapshotStrategyBa
 
             final CheckpointedStateScope scope = sharingFilesStrategy == SnapshotType.SharingFilesStrategy.NO_SHARING
                 ? CheckpointedStateScope.EXCLUSIVE : CheckpointedStateScope.SHARED;
+                // Collect the reuse of state handle.
+                sstFiles.stream().map(HandleAndLocalPath::getHandle).forEach(reusedHandle::add);
 
             List<HandleAndLocalPath> sstFilesUploadResult = stateUploader.uploadFilesToCheckpointFs(sstFilePaths,
                 checkpointStreamFactory, scope, snapshotCloseableRegistry, tmpResourcesRegistry);
@@ -398,7 +407,7 @@ public class BoostIncrementalSnapshotStrategy<K> extends BoostSnapshotStrategyBa
 
             // sst 和 slice文件都是采用的增量快照，这里是获取上一个snapshot已经上传过的快照文件
             Optional<StreamStateHandle> uploaded = previousSnapshot.getUploaded(fileName);
-            if (uploaded.isPresent()) {
+            if (uploaded.isPresent() && checkpointStreamFactory.couldReuseStateHandle(uploaded.get())) {
                 long size = uploaded.get().getStateSize();
                 addSnapshotFileSize(size);
                 if (fileName.endsWith(SLICE_SUFFIX)) {

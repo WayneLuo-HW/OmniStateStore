@@ -347,50 +347,44 @@ public class EmbeddedOckStateBackend extends AbstractManagedMemoryStateBackend i
     }
 
     /**
-     * 创建KeyedStateBackend
+     * 创建KeyedStateBackend，最外层
      *
-     * @param env                  环境
-     * @param jobID                jobID
-     * @param operatorIdentifier   算子标识符
-     * @param keySerializer        key序列化器
-     * @param numberOfKeyGroups    KeyGroups数量
-     * @param keyGroupRange        keyGroupRange
-     * @param kvStateRegistry      kvStateRegistry
-     * @param ttlTimeProvider      ttlTimeProvider
-     * @param metricGroup          metricGroup
-     * @param stateHandles         状态句柄
-     * @param cancelStreamRegistry cancelStreamRegistry
+     * @param parameters           必备参数
      * @param <K>                  泛型
-     * @return 返回KeyedStateBackend实例
-     * @throws IOException IO异常
+     * @return                     返回KeyedStateBackend实例
+     * @throws IOException         IO异常
      */
     @Override
-    public <K> AbstractKeyedStateBackend<K> createKeyedStateBackend(Environment env, JobID jobID,
-        String operatorIdentifier, TypeSerializer<K> keySerializer, int numberOfKeyGroups, KeyGroupRange keyGroupRange,
-        TaskKvStateRegistry kvStateRegistry, TtlTimeProvider ttlTimeProvider, MetricGroup metricGroup,
-        @Nonnull Collection<KeyedStateHandle> stateHandles, CloseableRegistry cancelStreamRegistry) throws IOException {
+    public <K> AbstractKeyedStateBackend<K> createKeyedStateBackend(
+        KeyedStateBackendParameters<K> parameters) throws IOException {
         LOG.info("enter OckStateBackend createKeyedStateBackend with default managedMemoryFraction.");
-        return createKeyedStateBackend(env, jobID, operatorIdentifier, keySerializer, numberOfKeyGroups, keyGroupRange,
-            kvStateRegistry, ttlTimeProvider, metricGroup, stateHandles, cancelStreamRegistry, 1.0D);
+        Environment env = parameters.getEnv();
+        JobID jobID =env.getJobID();
+        return createKeyedStateBackend(env, jobID, parameters.getOperatorIdentifier(),  parameters.getKeySerializer(),
+            parameters.getNumberOfKeyGroups(),  parameters.getKeyGroupRange(), parameters.getKvStateRegistry(),
+            parameters.getTtlTimeProvider(),  parameters.getMetricGroup(),parameters.getStateHandles(),
+            parameters.getCancelStreamRegistry(), parameters.getManagedMemoryFraction());
     }
 
     /**
      * 创建OperatorStateBackend
      *
-     * @param env                  环境
-     * @param operatorIdentifier   标识符
-     * @param stateHandles         stateHandles
-     * @param cancelStreamRegistry closeableRegistry
+     * @param parameters 参数列表
      * @return createOperatorStateBackend
      * @throws Exception 创建时异常
      */
     @Override
-    public OperatorStateBackend createOperatorStateBackend(Environment env, String operatorIdentifier,
-        @Nonnull Collection<OperatorStateHandle> stateHandles, CloseableRegistry cancelStreamRegistry)
-        throws Exception {
-        LOG.info("create OperatorStateBackend of operator:{}", LogSanitizer.sanitize(operatorIdentifier));
-        return new DefaultOperatorStateBackendBuilder(env.getUserCodeClassLoader().asClassLoader(),
-            env.getExecutionConfig(), true, stateHandles, cancelStreamRegistry).build();
+    public OperatorStateBackend createOperatorStateBackend(
+        OperatorStateBackendParameters parameters) throws Exception {
+        LOG.info("create OperatorStateBackend of operator:{}", LogSanitizer.sanitize(parameters.getOperatorIdentifier()));
+        final boolean asyncSnapshots = true;
+        return new DefaultOperatorStateBackendBuilder(
+            parameters.getEnv().getUserCodeClassLoader().asClassLoader(),
+            parameters.getEnv().getExecutionConfig(),
+            asyncSnapshots,
+            parameters.getStateHandles(),
+            parameters.getCancelStreamRegistry())
+            .build();
     }
 
     /**

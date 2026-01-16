@@ -13,6 +13,7 @@ package com.huawei.ock.bss.iterator.struct;
 
 import com.huawei.ock.bss.common.exception.BSSRuntimeException;
 
+import org.apache.flink.configuration.NettyShuffleEnvironmentOptions;
 import org.apache.flink.core.fs.FSDataInputStream;
 import org.apache.flink.core.fs.FSDataOutputStream;
 import org.apache.flink.core.fs.FileSystem;
@@ -206,7 +207,7 @@ public class SingleKeyGroupKVState {
 
             if (compressionEnabled) {
                 BlockCompressionFactory compressionFactory = BlockCompressionFactory.createBlockCompressionFactory(
-                    BlockCompressionFactory.CompressionFactoryName.LZ4.name());
+                    NettyShuffleEnvironmentOptions.CompressionCodec.LZ4);
                 this.blockCompressor = compressionFactory.getCompressor();
             } else {
                 this.blockCompressor = null;
@@ -414,7 +415,7 @@ public class SingleKeyGroupKVState {
 
             if (singleKeyGroupKVState.isCompressionEnabled()) {
                 BlockCompressionFactory compressionFactory = BlockCompressionFactory.createBlockCompressionFactory(
-                    BlockCompressionFactory.CompressionFactoryName.LZ4.name());
+                    NettyShuffleEnvironmentOptions.CompressionCodec.LZ4);
                 this.blockDecompressor = compressionFactory.getDecompressor();
             } else {
                 this.blockDecompressor = null;

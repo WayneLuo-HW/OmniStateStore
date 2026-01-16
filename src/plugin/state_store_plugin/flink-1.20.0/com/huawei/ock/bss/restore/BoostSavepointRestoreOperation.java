@@ -514,7 +514,7 @@ public class BoostSavepointRestoreOperation<K> extends AbstractBoostRestoreOpera
 
     @SuppressWarnings("unchecked")
     private <N, E> void restoreListState(String stateName, K key, N namespace, byte[] valueBytes,
-        TypeSerializer<List<E>> stateSerializer) {
+        TypeSerializer<List<E>> stateSerializer) throws IOException {
         if (valueBytes == null) {
             LOG.warn("input valueBytes is null.");
             return;
