@@ -130,9 +130,6 @@ int32_t SliceTable::AddSlice(const SliceIndexContextRef &curSliceIndexContext,
 BResult SliceTable::AddSlice(const SliceIndexContextRef &curSliceIndexContext, RawDataSlice &rawDataSlice,
                              uint32_t &addSize, bool &forceEvict)
 {
-    if (UNLIKELY(!mIsRunning)) {
-        return BSS_OK;
-    }
     if (UNLIKELY(rawDataSlice.GetSliceData().empty())) {
         return BSS_OK;
     }
@@ -280,6 +277,10 @@ BResult SliceTable::InitializeBlobStore()
 
 void SliceTable::Exit()
 {
+    if (mCompactManager != nullptr) {
+        mCompactManager->Exit();
+    }
+    
     if (mEvictManager != nullptr) {
         mEvictManager->Exit();
         mEvictManager = nullptr;  // 置空避免循环引用.

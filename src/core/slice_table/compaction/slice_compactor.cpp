@@ -37,11 +37,6 @@ void SliceCompactor::TryCompaction(uint32_t bucketIndex, const CompactCompletedN
         LOG_ERROR("Slice compaction failed, logicalSliceChain is nullptr, bucketIndex: " << bucketIndex);
         return;
     }
-    if (UNLIKELY(mIsCompaction.load(std::memory_order_acquire) == SliceTableCompaction::CLOSED)) {
-        LOG_DEBUG("Snapshot is running, skip compaction.");
-        logicalSliceChain->SetCompactionToNormal();
-        return;
-    }
     if (UNLIKELY(logicalSliceChain->IsNone())) {
         logicalSliceChain->SetCompactionToNormal();
         LOG_ERROR("Slice compaction failed, logicalSliceChain is none.");

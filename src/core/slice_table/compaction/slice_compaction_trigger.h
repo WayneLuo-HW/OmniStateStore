@@ -46,9 +46,6 @@ public:
 
     void Exit()
     {
-        if (mSliceCompactor != nullptr) {
-            mSliceCompactor->SetCompactionStatus(SliceTableCompaction::CLOSED);
-        }
         if (mCompactionEventExecutor != nullptr) {
             mCompactionEventExecutor->Stop();
         }
@@ -87,11 +84,6 @@ public:
     inline void AddSnapshotSyncTask(SnapshotSyncTaskRef &task)
     {
         mCompactionEventExecutor->Execute(task, true);
-    }
-
-    inline void SetCompactionStatus(const SliceTableCompaction &compactionStatus)
-    {
-        mSliceCompactor->SetCompactionStatus(compactionStatus);
     }
 
 private:

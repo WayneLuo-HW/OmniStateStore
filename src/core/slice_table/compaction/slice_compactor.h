@@ -40,13 +40,7 @@ public:
         mTombstoneService = tombstoneService;
     }
 
-    inline void SetCompactionStatus(const SliceTableCompaction &compactionStatus)
-    {
-        mIsCompaction.store(compactionStatus, std::memory_order_release);
-    }
-
 private:
-    std::atomic<SliceTableCompaction> mIsCompaction{ SliceTableCompaction::OPEN };
     uint32_t mInMemoryCompactionThreshold = 0;
     SliceCompactionPolicyRef mSliceCompactionPolicy;
     SliceBucketIndexRef mBucketIndex;

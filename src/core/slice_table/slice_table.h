@@ -64,14 +64,6 @@ public:
      */
     void Exit();
 
-    void ExitCompaction()
-    {
-        if (mCompactManager != nullptr) {
-            mCompactManager->Exit();
-        }
-        StopSliceTable();
-    }
-
     /**
      *  Open slice table.
      */
@@ -331,9 +323,6 @@ public:
     inline void SetCompactionStatus(const SliceTableCompaction &compactionStatus)
     {
         mIsCompaction.store(compactionStatus, std::memory_order_release);
-        if (LIKELY(mCompactManager != nullptr)) {
-            mCompactManager->SetCompactionStatus(compactionStatus);
-        }
     }
 
     BResult TryCleanUpEvictedSlices(const LogicalSliceChainRef &logicalSliceChain, uint32_t bucketIndex)
