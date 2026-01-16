@@ -131,6 +131,9 @@ BResult FreshHandler::WriteDataToSlice(
         do {
             // 将fresh数据写入SliceTable
             ret = mSliceTable->AddSlice(bucketIndexContext, *iter.second, addSize, forceEvict);
+            if (UNLIKELY(!mSliceTable->IsRunning())) {
+                return BSS_OK;
+            }
             if (ret == BSS_OK && forceEvict) {
                 // 避免list合并, 基于当前DB, 以4M的文件粒度淘汰整个DB数据
                 mSliceTable->TryCurrentDBEvict(addSize, true, true, IO_SIZE_4M);

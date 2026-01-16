@@ -468,6 +468,14 @@ public:
         return mTombstoneService;
     }
 
+    void StopSliceTable()
+    {
+        mIsRunning.store(false);
+    }
+
+    bool IsRunning() {
+        return mIsRunning;
+    }
 private:
     static uint32_t ComputeIndexBucketNum(uint64_t totalMem, const ConfigRef &config);
     static uint32_t ComputeBucketGroupNum(uint32_t bucketNum, const ConfigRef &config);
@@ -529,11 +537,6 @@ private:
                       bool &isFound) const;
 
     void RegisterTombstoneService();
-
-    void StopSliceTable()
-    {
-        mIsRunning.store(false);
-    }
 
 private:
     std::atomic<bool> mIsRunning{ true };
