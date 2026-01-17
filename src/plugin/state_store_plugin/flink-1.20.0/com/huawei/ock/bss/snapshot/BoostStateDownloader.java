@@ -180,7 +180,7 @@ public class BoostStateDownloader extends BoostStateDataTransfer {
                 closeableRegistry.registerCloseable(inputStream);
 
                 readInputDataToOutput(outputStream, inputStream);
-            } catch (Exception e) {
+            } catch (IOException e) {
                 if (Files.exists(restorePath)) {
                     Files.delete(restorePath);
                 }
