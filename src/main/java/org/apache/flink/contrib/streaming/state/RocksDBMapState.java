@@ -24,8 +24,6 @@ import org.apache.flink.api.common.state.StateDescriptor;
 import org.apache.flink.api.common.typeutils.TypeSerializer;
 import org.apache.flink.api.common.typeutils.base.MapSerializer;
 import org.apache.flink.api.java.tuple.Tuple2;
-import org.apache.flink.configuration.ConfigOption;
-import org.apache.flink.configuration.ConfigOptions;
 import org.apache.flink.configuration.Configuration;
 import org.apache.flink.configuration.GlobalConfiguration;
 import org.apache.flink.core.memory.DataInputDeserializer;
@@ -57,13 +55,10 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Map;
 
-import static org.apache.flink.configuration.ConfigOptions.key;
 import static org.apache.flink.util.Preconditions.checkArgument;
-
 import static com.huawei.falcon.state.RocksDBOptOptionsFactory.USE_RANGE_FILTER;
 import static com.huawei.falcon.state.RocksDBRuntimeOption.custom_factory;
 import static com.huawei.falcon.state.RocksDBRuntimeOption.prefixLength;
-
 
 /**
  * {@link MapState} implementation that stores state in RocksDB.
@@ -172,8 +167,8 @@ class RocksDBMapState<K, N, UK, UV> extends AbstractRocksDBState<K, N, Map<UK, U
         }
 
         try (RocksDBWriteBatchWrapper writeBatchWrapper =
-                     new RocksDBWriteBatchWrapper(
-                             backend.db, writeOptions, backend.getWriteBatchSize())) {
+                new RocksDBWriteBatchWrapper(
+                        backend.db, writeOptions, backend.getWriteBatchSize())) {
             for (Map.Entry<UK, UV> entry : map.entrySet()) {
                 byte[] rawKeyBytes =
                         serializeCurrentKeyWithGroupAndNamespacePlusUserKey(
@@ -294,8 +289,8 @@ class RocksDBMapState<K, N, UK, UV> extends AbstractRocksDBState<K, N, Map<UK, U
         final byte[] prefixBytes = serializeCurrentKeyWithGroupAndNamespace();
 
         try (RocksIteratorWrapper iterator =
-                     RocksDBOperationUtils.getRocksIterator(
-                             backend.db, columnFamily, backend.getReadOptions())) {
+                RocksDBOperationUtils.getRocksIterator(
+                        backend.db, columnFamily, backend.getReadOptions())) {
 
             iterator.seek(prefixBytes);
 
@@ -314,13 +309,13 @@ class RocksDBMapState<K, N, UK, UV> extends AbstractRocksDBState<K, N, Map<UK, U
         }
 
         try (RocksIteratorWrapper iterator =
-                     RocksDBOperationUtils.getRocksIterator(
-                             backend.db, columnFamily, mapStateReadOption);
-             RocksDBWriteBatchWrapper rocksDBWriteBatchWrapper =
-                     new RocksDBWriteBatchWrapper(
-                             backend.db,
-                             backend.getWriteOptions(),
-                             backend.getWriteBatchSize())) {
+                        RocksDBOperationUtils.getRocksIterator(
+                                backend.db, columnFamily, mapStateReadOption);
+                RocksDBWriteBatchWrapper rocksDBWriteBatchWrapper =
+                        new RocksDBWriteBatchWrapper(
+                                backend.db,
+                                backend.getWriteOptions(),
+                                backend.getWriteBatchSize())) {
 
             iterator.seek(keyPrefixBytes);
 
@@ -676,7 +671,8 @@ class RocksDBMapState<K, N, UK, UV> extends AbstractRocksDBState<K, N, Map<UK, U
             }
 
             try (RocksIteratorWrapper iterator =
-                    RocksDBOperationUtils.getRocksIterator(db, columnFamily, mapStateReadOption)) {
+                    RocksDBOperationUtils.getRocksIterator(
+                            db, columnFamily, mapStateReadOption)) {
 
                 /*
                  * The iteration starts from the prefix bytes at the first loading. After #nextEntry() is called,

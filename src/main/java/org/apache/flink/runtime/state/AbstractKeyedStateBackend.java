@@ -42,7 +42,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.stream.Stream;
 
-import static org.apache.flink.optimizer.Optimizer.LOG;
 import static org.apache.flink.util.Preconditions.checkNotNull;
 
 /**
