@@ -15,7 +15,8 @@ namespace ock {
 namespace bss {
 
 BResult SortedKeyValueMergingIterator::Init(const SliceKVIteratorPtr &sliceTableIterator,
-    KeyValueIteratorRef &lsmIterator, const MemManagerRef &memManager, bool sectionRead, FileProcHolder holder)
+                                            KeyValueIteratorRef &lsmIterator, const MemManagerRef &memManager,
+                                            bool sectionRead, FileProcHolder holder, bool isSavepoint)
 {
     if (UNLIKELY(sliceTableIterator == nullptr || lsmIterator == nullptr)) {
         LOG_ERROR("sliceTableIterator is nullptr");
@@ -27,8 +28,9 @@ BResult SortedKeyValueMergingIterator::Init(const SliceKVIteratorPtr &sliceTable
     mMemManager = memManager;
     mSectionRead = sectionRead;
     mHolder = holder;
+    mIsSavepoint = isSavepoint;
 
-    if (mSliceTableIterator->HasNext()  == Iterator_Result_Continue) {
+    if (mSliceTableIterator->HasNext() == Iterator_Result_Continue) {
         mSliceTablePointer = this->mSliceTableIterator->Next();
     }
 
@@ -69,7 +71,8 @@ void SortedKeyValueMergingIterator::Advance()
 
 void SortedKeyValueMergingIterator::MergeValue()
 {
-    int32_t cmp = mSliceTablePointer->key.CompareForSavepoint(mLsmIteratorPointer->key);
+    int32_t cmp = mIsSavepoint ? mSliceTablePointer->key.CompareForSavepoint(mLsmIteratorPointer->key) :
+                                 mSliceTablePointer->key.Compare(mLsmIteratorPointer->key);
     if (cmp < 0) {
         mCurrentEntry = mSliceTablePointer;
         Iterator_Result result = mSliceTableIterator->HasNext();

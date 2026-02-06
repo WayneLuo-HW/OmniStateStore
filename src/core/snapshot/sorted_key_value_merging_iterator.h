@@ -20,7 +20,7 @@ class SortedKeyValueMergingIterator : public Iterator<KeyValueRef> {
 public:
     BResult Init(const SliceKVIteratorPtr &sliceTableIterator, KeyValueIteratorRef &lsmIterator,
                  const MemManagerRef &memManager, bool sectionRead = false,
-                 FileProcHolder holder = FileProcHolder::FILE_STORE_ITERATOR);
+                 FileProcHolder holder = FileProcHolder::FILE_STORE_ITERATOR, bool isSavepoint = false);
 
     bool HasNext() override
     {
@@ -76,6 +76,7 @@ private:
     MemManagerRef mMemManager = nullptr;
     FileProcHolder mHolder = FileProcHolder::FILE_STORE_ITERATOR;
     bool mSectionRead = false;
+    bool mIsSavepoint = false;
 };
 using SortedKeyValueMergingIteratorRef = std::shared_ptr<SortedKeyValueMergingIterator>;
 
