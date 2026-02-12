@@ -19,10 +19,11 @@ set(DEPEND_LIBS
 
 list(APPEND DEPEND_LIBS -Wl,--end-group)
 
+find_package(Threads REQUIRED)
 file(GLOB_RECURSE BSS_JNI_SRCS ./*.cpp ./*.h)
 include_directories(${JAVA_HOME}/include)
 include_directories(${JAVA_HOME}/include/linux)
 add_library(ockdbjni-linux64 SHARED ${BSS_JNI_SRCS})
 target_include_directories(ockdbjni-linux64 PRIVATE ./)
 
-target_link_libraries(ockdbjni-linux64 PRIVATE ${DEPEND_LIBS})
+target_link_libraries(ockdbjni-linux64 PRIVATE ${DEPEND_LIBS} Threads::Threads)
