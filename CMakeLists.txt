@@ -29,8 +29,6 @@ add_compile_options(-Wno-unused-parameter -Wno-unused-function -Wunused-variable
 #add_compile_options(-Wcast-qual -Winvalid-pch -Wwrite-strings -Wsign-compare -Wfloat-equal -Wextra)
 add_compile_options(-fno-omit-frame-pointer)
 if (${CMAKE_BUILD_TYPE} MATCHES "Release")
-    find_package(Threads REQUIRED)
-    target_link_libraries(ockdbjni-linux64 PRIVATE Threads::Threads)
     add_compile_options(-flto -flto-partition=none)
     set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,relro,-z,now,-z,noexecstack -s -flto -flto-partition=none")
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -flto -flto-partition=none")
