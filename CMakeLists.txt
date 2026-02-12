@@ -151,7 +151,7 @@ add_custom_target(build_version
 )
 
 add_custom_target(build_all
-        COMMAND make -j8
+        COMMAND make -j8 VERBOSE=1
         COMMAND make build_bss_java_version_1.16.3
         COMMAND make build_bss_install_java_version_1.16.3
         COMMAND make build_bss_java_version_1.17.1
