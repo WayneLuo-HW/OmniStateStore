@@ -126,6 +126,7 @@ function build_cmake()
   elif [[ "${FLINK_VERSION}" != "all" ]]; then
     make build_version
   else
+    mkdir ./dist/logs/
     make build_all
   fi
 
