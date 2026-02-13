@@ -30,9 +30,8 @@ add_compile_options(-Wno-unused-parameter -Wno-unused-function -Wunused-variable
 add_compile_options(-fno-omit-frame-pointer)
 if (${CMAKE_BUILD_TYPE} MATCHES "Release")
     add_compile_options(-flto -flto-partition=none)
-    set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,relro,-z,now,-z,noexecstack -s -flto -flto-partition=none")
-    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-z,relro,-z,now,-z,noexecstack -s -fPIE -flto -flto-partition=none")
-    add_compile_options(-s)
+    set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,relro,-z,now,-z,noexecstack -flto -flto-partition=none")
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-z,relro,-z,now,-z,noexecstack -fPIE -flto -flto-partition=none")
     add_compile_options(-D_FORTIFY_SOURCE=2 -O2)
 elseif (${CMAKE_BUILD_TYPE} MATCHES "Blend")
     add_compile_options(-flto -flto-partition=one)
@@ -151,7 +150,7 @@ add_custom_target(build_version
 )
 
 add_custom_target(build_all
-        COMMAND make -j8
+        COMMAND make -j8 VERBOSE=1
         COMMAND make build_bss_java_version_1.16.3
         COMMAND make build_bss_install_java_version_1.16.3
         COMMAND make build_bss_java_version_1.17.1

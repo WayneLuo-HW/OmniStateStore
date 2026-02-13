@@ -1,6 +1,5 @@
 set(DEPEND_LIBS
         -Wl,--start-group
-        pthread
         dl
         bss_common
         bss_compress
