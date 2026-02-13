@@ -25,4 +25,4 @@ add_library(ockdbjni-linux64 SHARED ${BSS_JNI_SRCS})
 target_include_directories(ockdbjni-linux64 PRIVATE ./)
 
 find_package(Threads REQUIRED)
-target_link_libraries(ockdbjni-linux64 PRIVATE ${DEPEND_LIBS} Threads::Threads)
+target_link_libraries(ockdbjni-linux64 PRIVATE ${DEPEND_LIBS} -pthread)
