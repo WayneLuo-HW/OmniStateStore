@@ -87,7 +87,7 @@ OmniStateStore/                       # 项目根目录
 |   └── Makefile.patch                # 用于编译rocksdb的编译脚本patch，合入rocksdb源码后完成编译
 |—— .gitignore                        # 项目工程git配置
 |—— LICENSE                           # LICENSE
-└── README.md                         # README
+└── README.md                         # OmniStateStore项目介绍
 ```
 
 </font>
@@ -95,17 +95,17 @@ OmniStateStore/                       # 项目根目录
 ---
 
 ## 1.5 版本说明
-<font size="3">每个版本的特性变更详细信息，具体请参见[release_notes.md](./docs/zh/release_notes.md)。</font>
+<font size="3">每个版本的特性变更详细信息，具体请参见[版本说明书](./docs/zh/release_notes.md)。</font>
 
 ---
 
 ## 1.6 环境部署
-<font size="3">介绍OmniStateStore的环境依赖及安装方式，具体请参见[installation_guide.md](./docs/zh/installation_guide.md)。</font>
+<font size="3">介绍OmniStateStore的环境依赖及安装方式，具体请参见[安装指南](./docs/zh/installation_guide.md)。</font>
 
 ---
 
 ## 1.7 快速入门
-<font size="3">安装OmniStateStore后如何快速验证OmniStateStore是否生效，性能是否提升，具体请参见[quick_start.md](./docs/zh/quick_start.md)。</font>
+<font size="3">安装OmniStateStore后如何快速验证OmniStateStore是否生效，性能是否提升，具体请参见[快速入门](./docs/zh/quick_start.md)。</font>
 
 ---
 
@@ -124,17 +124,17 @@ OmniStateStore/                       # 项目根目录
   <tbody>
     <tr>
       <td style="text-align: left;">快速入门</td>
-      <td style="text-align: left;"><a href="./docs/zh/quick_start.md">quick_start.md</a></td>
+      <td style="text-align: left;"><a href="./docs/zh/quick_start.md">快速入门</a></td>
       <td style="text-align: left;">提供快速使能并验证OmniStateStore加速能力的快速入门指导。</td>
     </tr>
     <tr>
       <td style="text-align: left;">版本说明书</td>
-      <td style="text-align: left;"><a href="./docs/zh/release_notes.md">release_notes.md</a></td>
+      <td style="text-align: left;"><a href="./docs/zh/release_notes.md">版本说明书</a></td>
       <td style="text-align: left;">提供OmniStateStore每个版本发布的基础信息和特性更新信息。</td>
     </tr>
     <tr>
       <td style="text-align: left;">设计指南</td>
-      <td style="text-align: left;"><a href="./docs/zh/design_guide.md">design_guide.md</a></td>
+      <td style="text-align: left;"><a href="./docs/zh/design_guide.md">设计指南</a></td>
       <td style="text-align: left;">提供OmniStateStore的特性说明。</td>
     </tr>
     <tr>
@@ -144,17 +144,17 @@ OmniStateStore/                       # 项目根目录
     </tr>
     <tr>
       <td style="text-align: left;">使用指南</td>
-      <td style="text-align: left;"><a href="./docs/zh/user_guide.md">user_guide.md</a></td>
+      <td style="text-align: left;"><a href="./docs/zh/user_guide.md">使用指南</a></td>
       <td style="text-align: left;">提供使用OmniStateStore的详细指导。</td>
     </tr>
     <tr>
       <td style="text-align: left;">最佳实践</td>
-      <td style="text-align: left;"><a href="./docs/zh/best_practices.md">best_practices.md</a></td>
+      <td style="text-align: left;"><a href="./docs/zh/best_practices.md">最佳实践</a></td>
       <td style="text-align: left;">提供OmniStateStore的实践案例。</td>
     </tr>
    <tr>
       <td style="text-align: left;">常见问题</td>
-      <td style="text-align: left;"><a href="./docs/zh/faq.md">faq.md</a></td>
+      <td style="text-align: left;"><a href="./docs/zh/faq.md">常见问题</a></td>
       <td style="text-align: left;">提供omniStateStore安装和运行过程中的场景问题和解决方案。</td>
     </tr>
     <tr>
@@ -240,11 +240,6 @@ OmniStateStore/                       # 项目根目录
   </tbody>
 </table>
 </font>
-
----
-
-## 1.10 开源软件声明
-<font size="3">下载地址：[Kunpeng BoostKit 25.3.0 大数据OmniRuntime 开源软件声明](LICENSE)</font>
 
 ---
 
