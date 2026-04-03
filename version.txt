@@ -1,0 +1,5 @@
+Product Name: Kunpeng BoostKit
+Product Version: 
+Component Name: BoostKit-omniStateStore
+Component Version: 1.2.0
+
