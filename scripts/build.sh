@@ -2,7 +2,7 @@
 
 # ***********************************************************************
 # Copyright: (c) Huawei Technologies Co., Ltd. 2024. All rights reserved.
-# script for build and package waas framework
+# script for build and package waas framework 
 # ***********************************************************************
 
 set -o errtrace
