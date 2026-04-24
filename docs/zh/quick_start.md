@@ -1,13 +1,13 @@
-# 快速入门<a name="ZH-CN_TOPIC_0000002520772070"></a>
+# 快速入门
 
-## 概述<a name="ZH-CN_TOPIC_0000002520932058"></a>
+## 概述
 
-_快速上手输出的__场景：_
+快速上手输出的场景：
 
-1. _ 需要多个工具或是组件联合实现一个用户场景的操作，需要提供快速上手便于用户能够了解全流程和实现结果。比如mindstudio的多个算子开发工具完成一个算子开发的全流程操作。_
-2. _ 用户场景的最简单版本操作，比如pytorch快速上手，提供一个最简化快速上手，使用已经适配好的模型，使用缺省配置，几步操作就可以成功完成迁移，性能已达到最佳。_
+1. 需要多个工具或是组件联合实现一个用户场景的操作，需要提供快速上手便于用户能够了解全流程和实现结果。比如mindstudio的多个算子开发工具完成一个算子开发的全流程操作。
+2. 用户场景的最简单版本操作，比如pytorch快速上手，提供一个最简化快速上手，使用已经适配好的模型，使用缺省配置，几步操作就可以成功完成迁移，性能已达到最佳。
 
-**简介<a name="section20251624133510"></a>**
+**简介**
 
 _资料书写要求：_
 
@@ -33,7 +33,7 @@ MindStudio算子开发工具包含多个工具，如msKPP、msOpGen、msOpST、m
 
 快速入门的操作以Atlas 800 训练服务器（型号：9010）为例进行操作说明，若您使用其他型号的昇腾AI处理器，支持的功能特性及操作可能存在差异。
 
-**使用流程（可选）<a name="section7365824193919"></a>**
+**使用流程（可选）**
 
 _资料书写要求：_
 
@@ -48,7 +48,7 @@ _资料书写要求：_
 **图 1** 流程图<a name="fig1741013412222"></a><a id="流程图"></a>
 ![](figures/流程图.png "流程图")
 
-**使用说明（可选）<a name="section653911462102"></a>**
+**使用说明（可选）**
 
 _资料书写要求：_
 
@@ -76,7 +76,6 @@ _资料书写要求：_
 |SoC（OPTG）|√|
 |IPV350|x|
 
-
 示例2：
 
 在大模型推理过程中，各工具的功能说明如[**表 1** 推理工具功能说明](#推理工具功能说明)所示。
@@ -90,8 +89,7 @@ _资料书写要求：_
 |精度比对（compare）|提供一键式精度比对功能，支持快速实现推理场景的整网精度比对。|
 |性能调优|采集和分析运行在昇腾AI处理器上的AI任务各个运行阶段的关键性能指标，用户可根据输出的性能数据，快速定位软、硬件性能瓶颈，提升AI任务性能分析的效率。|
 
-
-**环境准备（必选）<a name="section176201755124016"></a>**
+**环境准备（必选）**
 
 _资料书写要求：_
 
@@ -114,17 +112,20 @@ _资料书写要求：_
 - 安装Ascend-cann-toolkit，请参考安装CANN《CANN软件安装指南》《CANN 软件安装指南》中选择“训练&推理&开发调试”场景安装CANN软件包。
 - 若要使用MindStudio Insight进行查看时，需要单独安装MindStudio Insight软件包，具体下载链接请参见“安装与卸载”《MindStudio Insight工具用户指南》的“安装与卸载”章节。
 
->![](public_sys-resources/icon-note.gif) **说明：** 
->-   $\{git\_clone\_path\}为sample仓的存放路径。
->-   $\{INSTALL\_DIR\}请替换为CANN软件安装后文件存储路径。以root安装举例，安装后文件默认存储路径为：/usr/local/Ascend/latest/usr/local/Ascend/ascend-toolkit/latest/x86\_64-linux。若安装的Ascend-cann-toolkit软件包，以root安装举例，则安装后文件存储路径为：/usr/local/Ascend/ascend-toolkit/latest。
->-   在安装昇腾AI处理器AI处理器SoCNPU IP加速器的服务器执行**npu-smi info**命令进行查询，获取**Chip Name**信息。实际配置值为AscendChip Name，例如**Chip Name**取值为_xxxyy_，实际配置值为Ascend_xxxyy。_当Ascendxxxyy为代码样例路径时，需要配置ascend_xxxyy_。
->-   如果需要指令占比饼图（instruction\_cycle\_consumption.html），则需要安装生成饼图所依赖的Python三方库plotly。
->    ```
->    pip3 install plotly
->    ```
+ **注意事项** 
 
+$\{git\_clone\_path\}为sample仓的存放路径。
 
-## 操作步骤<a name="ZH-CN_TOPIC_0000002551892063"></a>
+$\{INSTALL\_DIR\}请替换为CANN软件安装后文件存储路径。以root安装举例，安装后文件默认存储路径为：/usr/local/Ascend/latest/usr/local/Ascend/ascend-toolkit/latest/x86\_64-linux。若安装的Ascend-cann-toolkit软件包，以root安装举例，则安装后文件存储路径为：/usr/local/Ascend/ascend-toolkit/latest。
+
+在安装昇腾AI处理器AI处理器SoCNPU IP加速器的服务器执行**npu-smi info**命令进行查询，获取**Chip Name**信息。实际配置值为AscendChip Name，例如**Chip Name**取值为_xxxyy_，实际配置值为Ascend_xxxyy。_当Ascendxxxyy为代码样例路径时，需要配置ascend_xxxyy_。
+如果需要指令占比饼图（instruction\_cycle\_consumption.html），则需要安装生成饼图所依赖的Python三方库plotly。
+>
+> ```cmd
+> pip3 install plotly
+> ```
+
+## 操作步骤
 
 _资料书写要求：_
 
@@ -132,51 +133,62 @@ _资料书写要求：_
 - _优先使用IDP的“步骤”_。
 - _如果任务执行在7个步骤内，可直接使用操作步骤1个topic即可。_
 - _如果步骤较多，但是可以写在一个topic中，可根据实际情况考虑使用“section”，section的名称可以使用具体的动作，例如，创建XXX。_
-- _如果1个topic中的section超过3个，或多种工具共同协同工作，则可根据工具使用情况分topic写作。__关键步骤使用topic写作的示例如[zh-cn\_topic\_0000002515486406.md](zh-cn_topic_0000002515486406.md)\~[zh-cn\_topic\_0000002419672880.md](zh-cn_topic_0000002419672880.md)所示。_
+- _如果1个topic中的section超过3个，或多种工具共同协同工作，则可根据工具使用情况分topic写作。__关键步骤使用topic写作的示例如所示。_
 - _快速入门步骤中尽量减少不必要的链接跳转，以最简单的使用方式的维度指导用户快速使用产品。_
 - _对于命令行操作，给出可直接复制的命令，需要用户自行填写或者修改的内容要给出明显提示。并附上常见的示例命令行，确保直接复制也可成功运行。_
 - _针对回显信息，建议给出执行成功后的回显截图或者具体的Screen。_
 - _在具体执行过程中，可合理使用“说明”给出需要注意的信息。_
 - _如果在单独的操作中也有前提条件或简单介绍，可增加section，如果没有，则直接写操作步骤。_
 
-
 ### 编译依赖
+
 1. 软件依赖：
+
 - OS：openEuler20.03、openEuler22.03、openEuler24.03
 - cmake：3.22.0
 - GCC：10.3.1
 - JDK：1.8.0_432
 
 ### 源码编译
+
 1. 下载源代码：
-从OpenEuler开源社区下载OmniStateStore的源代码到编译服务器上；
+
+    从OpenEuler开源社区下载OmniStateStore的源代码到编译服务器上；
+
 2. 执行编译命令，以编译release包为例：
-    ```
+
+    ```cmd
     bash scripts/build.sh -t release
     ```
+
     其它编译选项如下表所示，不同的编译选项可以组合使用。
+
     | 编译参数  | 编译选项  | 简要说明  |
     | ------------ | ------------ | ------------ |
     | -t  | debug/release  | 编译debug/release包  |
     | --ut  | -  | 编译UT测试程序  |
     | --sve  | -  | 使能鲲鹏高性能SVE指令  |
     | -h  | -  | 帮助  |
+
 3. 检查编译成功的软件包。
 编译成功则在目录dist/下存在：
 OmniStateStore软件包BoostKit-omnistatestore_1.x.x_aarch64_xxx.tar.gz。
 
 ### 编译依赖
+
 1. 软件依赖：
+
 - OS：openEuler20.03、openEuler22.03、openEuler24.03
 - cmake：3.22.0
 - GCC：10.3.1
 - JDK：1.8.0_432
 
-
 ### 开发者测试
+
 1. 执行测试运行脚本。
 
-    ```
+    ```cmd
     sh test/run_dt.sh
     ```
+
 2. 执行测试运行脚本后会自动编译和测试用例执行，最后观测测试用例执行结果即可。
