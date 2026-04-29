@@ -1,7 +1,6 @@
 # FAQs
 <font size=3>Learn about common issues that may occur during the installation and enabling of OmniStateStore, along with their solutions.</font>
 
----
 
 ## Tasks Cannot Be Started Because the OmniStateStore and Flink Versions Do Not Match
 <font size=3>
@@ -22,7 +21,6 @@ Adopt one of the following solutions:<br>Solution 1: Roll back to Flink 1.16.3 a
 
 </font>
 
----
 
 ## Task Startup Failure Due to Incorrect OmniStateStore Deployment
 <font size=3>

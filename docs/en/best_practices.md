@@ -1,7 +1,6 @@
 # OmniStateStore Best Practices
 <font size=3>Learn best practice examples of OmniStateStore. These examples help you quickly understand its application scenarios and performance benefits.</font>
 
----
 ## Operating Environment
 <font size=3>
 
@@ -62,7 +61,6 @@ In this example, the performance benefits of OmniStateStore are verified on a Ku
 
 </font>
 
----
 ## Flink Deployment Method
 <font size=3>
 In this example, the Flink cluster is deployed using containers. Specifically, one JobManager container and two TaskManager containers are deployed, each with a flavor of 8C32GB. Each TaskManager container hosts four TaskManagers, with each TaskManager configured with two slots. Each of the JobManager and TaskManagers is allocated 8 GB of memory.<br>
@@ -83,7 +81,6 @@ state.backend.incremental: true
 ```
 </font>
 
----
 ## Test Case
 <font size=3>
 
@@ -105,7 +102,6 @@ To generate a sufficient number of states for evaluating the acceleration effect
 
 </font>
 
----
 ## OmniStateStore Practice
 <font size=3>
 
@@ -149,7 +145,6 @@ When running the Nexmark 0.2 Q4 test case on native Flink, the single-core task 
 
 </font>
 
----
 ## Nexmark Usage Description
 <font size=3>
 

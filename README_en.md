@@ -1,7 +1,5 @@
 # Introduction to OmniStateStore
 
----
-
 ## What's New
 <font size=3>
 
@@ -9,8 +7,6 @@
 - [2025-12-30] Released OmniStateStore 1.1.0. It connects to the Flink metric framework to implement common metrics, as well as persistent storage of priority queues and KV separated storage.
 - [2025-06-30] Released OmniStateStore 1.0.0. It introduces a new state storage technology to improve the I/O performance of Flink in big data scenarios.
 </font>
-
----
 
 ## Project Overview
 ### Overview
@@ -52,15 +48,11 @@ OmniStateStore is designed for stateful scenarios in Apache Flink stream process
 By leveraging state caching and filtering, OmniStateStore effectively reduces Flink's access to RocksDB and improves the end-to-end throughput of stateful jobs. OmniStateStore is compatible with openEuler 22.03 LTS SP3 and supports the Flink 1.16.3 + RocksDB 6.20.3 architecture.
 </font>
 
----
-
 ## Constraints
 <font size="3">
 The performance improvement achieved by OmniStateStore depends on the proportion of RocksDB usage and the type of state operations in the test case. When the RocksDB proportion is low, performance is not adversely affected.<br>
 As an acceleration plugin for Flink, OmniStateStore is compatible with the Huawei Kunpeng platform and can also run on general-purpose x86 servers.
 </font>
-
----
 
 ## Directory Structure
 <font size="3">
@@ -92,22 +84,14 @@ OmniStateStore/                       # Project root directory
 
 </font>
 
----
-
 ## Release Notes
 <font size="3">For details about feature changes in each version, see the [Release Notes](./docs/en/release_notes.md).</font>
-
----
 
 ## Environment Deployment
 <font size="3">This section describes the environment requirements and installation procedures for OmniStateStore. For details, see the [Installation Guide](./docs/en/installation_guide.md).</font>
 
----
-
 ## Quick Start
 <font size="3">For instructions on quickly verifying whether OmniStateStore is active and its performance improvements, see the [Quick Start](./docs/en/quick_start.md).</font>
-
----
 
 ## Related Documents
 <font size="3">
@@ -153,8 +137,6 @@ OmniStateStore/                       # Project root directory
 </table>
 
 </font>
-
----
 
 ## Security Declaration
 <font size="3">
@@ -233,8 +215,6 @@ Check the **PermitRootLogin** configuration item in **/etc/ssh/sshd_config**.
 
 </font>
 
----
-
 ## Disclaimer
 <font size="3">
 
@@ -252,12 +232,8 @@ Check the **PermitRootLogin** configuration item in **/etc/ssh/sshd_config**.
 If you do not want your model or dataset to be mentioned in OmniStateStore, or if you wish to update its description, please submit an issue on GitCode. We will delete or update your description according to your request. Thank you for your understanding and contribution to OmniStateStore.
 </font>
 
----
-
 ## License
 <font size="3">For details about the license used for OmniStateStore, see [LICENSE](./LICENSE).</font>
-
----
 
 ## Contribution Statement
 <font size="3"> 
@@ -279,8 +255,6 @@ If you do not want your model or dataset to be mentioned in OmniStateStore, or i
 
 ## Suggestions and Communication
 <font size="3">You are welcome to contribute to the community. If you have any questions or suggestions, please submit an issue. We will respond as soon as possible. Thank you for your support.</font>
-
----
 
 ## Acknowledgments
 <font size="3">

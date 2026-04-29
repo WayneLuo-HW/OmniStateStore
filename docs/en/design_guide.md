@@ -1,7 +1,6 @@
 # Design Guide
 <font size=3>This document provides a design guide for OmniStateStore, helping users quickly understand its system architecture and acceleration features.</font>
 
----
 ## System Architecture of OmniStateStore
 <font size=3>
 
@@ -14,7 +13,6 @@ OmniStateStore is designed for the Flink + RocksDB architecture. As a middle-lay
 
 </font>
 
----
 ## Key Technologies of OmniStateStore
 ### Flink intelligent multi-stream awareness algorithm
 <font size=3>

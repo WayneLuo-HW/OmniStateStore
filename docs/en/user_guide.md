@@ -1,8 +1,6 @@
 # User Guide
 <font size=3>Learn how to use the OmniStateStore feature effectively with this document. Ensure that OmniStateStore has been installed following instructions in the [Installation Guide](installation_guide.md).</font>
 
----
-
 ## Using OmniStateStore
 <font size=3>
 
@@ -33,8 +31,6 @@ state.backend.rocksdb.falcon.use-merge: true
 **Step 2**&emsp;Start the Flink task, verify that the configuration items in the logs are set correctly, and check the logs to confirm that OmniStateStore is enabled. For details, see [Observing the Enabling Status of OmniStateStore](#Observing the Enabling Status of OmniStateStore).
 
 </font>
-
----
 
 ## Configuration Items
 <font size=3>
@@ -127,8 +123,6 @@ state.backend.rocksdb.falcon.use-merge: true
 
 </font>
 
----
-
 ## Observing the Enabling Status of OmniStateStore
 <font size=3>
 
@@ -173,8 +167,6 @@ After starting a Flink task, check the Flink logs to verify whether the OmniStat
 </table>
 
 </font>
-
----
 
 ## Maintaining the Feature
 <font size=3>

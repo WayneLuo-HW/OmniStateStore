@@ -1,8 +1,6 @@
 # Release Notes
 <font size=3>View OmniStateStore version information and feature updates.</font>
 
----
-
 ## Version Mapping
 ### Product Version
 <font size=3>
@@ -151,8 +149,6 @@ The software packages, release documents, and product documents have been scanne
 </table>
 </font>
 
----
-
 ## Version Updates
 ## V1.2.0
 ### Change Description
@@ -180,8 +176,6 @@ The software packages, release documents, and product documents have been scanne
 ### Known Issues
 <font size=3>None</font>
 
----
-
 ## V1.1.0
 ### Change Description
 <font size=3>In the current version, a new state storage technology is introduced to improve the I/O performance of Flink in big data scenarios.</font>
@@ -206,8 +200,6 @@ The software packages, release documents, and product documents have been scanne
 ### Known Issues
 <font size=3>None</font>
 
----
-
 ## V1.0.0
 
 ### Change Description
@@ -228,8 +220,6 @@ The software packages, release documents, and product documents have been scanne
 
 ### Known Issues
 <font size=3>None</font>
-
----
 
 ## 1.3 Related Documentation
 ### Related Documentation

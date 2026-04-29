@@ -1,8 +1,6 @@
 # Quick Start
 <font size=3>You can refer to this document to quickly enable the feature and verify the acceleration capabilities of OmniStateStore.</font>
 
----
-
 ## Usage Description
 <font size=3>
 The acceleration capabilities of OmniStateStore include dynamic filter, Flink semantic state caching, and merge read/write optimizations. These are further composed of the following subfeatures:<br>
@@ -19,8 +17,6 @@ The OmniStateStore feature has the following constraints:<br>
 - **Acceleration effect**: The performance improvement from OmniStateStore is directly proportional to the proportion of RocksDB test cases and depends on the test case status. In scenarios where the proportion of RocksDB is low, performance does not deteriorate. Similarly, when ValueState and MapState are not used, performance remains unaffected.
 
 </font>
-
----
 
 ## Environment Setup
 <font size=3>
@@ -89,8 +85,6 @@ Set up the OmniStateStore **runtime environment** as described in the following 
   </tbody>
 </table>
 </font>
-
----
 
 ## Procedure
 <font size=3>

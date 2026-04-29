@@ -1,8 +1,6 @@
 # Installation Guide
 <font size=3>Learn how to install and deploy OmniStateStore.</font>
 
----
-
 ## Environment Requirements
 ### Hardware Requirements
 <font size=3>
@@ -111,7 +109,7 @@ The following table describes the OS and dependency software installation requir
 </table>
 </font>
 
----
+
 
 ## Installing Dependencies
 ### Installing the JDK
@@ -285,8 +283,6 @@ rm -rf BoostKit-omniruntime-omnistatestore-1.2.0.zip
 ```
 </font>
 
----
-
 ## Uninstalling OmniStateStore
 <font size=3>
 
@@ -296,5 +292,3 @@ rm -rf /usr/local/lib/librocksdb.so.6
 rm -rf flink-alg-falcon.jar
 ```
 </font>
-
----
