@@ -18,12 +18,14 @@
 
 package com.huawei.falcon.metrics;
 
-import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
@@ -86,6 +88,8 @@ public class StateOperationMetrics {
     private static final AtomicLong listStateReadTimeNanos = new AtomicLong(0);
     private static final AtomicLong listStateWriteTimeNanos = new AtomicLong(0);
     private static final AtomicLong listStateDeleteTimeNanos = new AtomicLong(0);
+    private static final AtomicLong listStateAddTimeNanos = new AtomicLong(0);
+    private static final AtomicLong listStateClearTimeNanos = new AtomicLong(0);
 
     // ==================== PriorityQueue Counters ====================
     private static final AtomicLong priorityQueuePolls = new AtomicLong(0);
@@ -108,6 +112,10 @@ public class StateOperationMetrics {
     private static volatile String currentQuery = "unknown";
     private static volatile long sessionStartTime = System.currentTimeMillis();
 
+    // ==================== Per-Query Metrics (方案B) ====================
+    private static final ConcurrentHashMap<String, QueryMetrics> queryMetricsMap =
+            new ConcurrentHashMap<>();
+
     // ==================== ValueState Methods ====================
 
     /**
@@ -121,6 +129,22 @@ public class StateOperationMetrics {
         totalStateReads.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.vsReads.incrementAndGet();
+            qm.vsReadTimeNanos.addAndGet(timeNanos);
+            qm.totalReads.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordValueStateRead(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.vsReads.incrementAndGet();
+        qm.vsReadTimeNanos.addAndGet(timeNanos);
+        qm.totalReads.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     /**
@@ -134,6 +158,22 @@ public class StateOperationMetrics {
         totalStateWrites.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.vsWrites.incrementAndGet();
+            qm.vsWriteTimeNanos.addAndGet(timeNanos);
+            qm.totalWrites.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordValueStateWrite(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.vsWrites.incrementAndGet();
+        qm.vsWriteTimeNanos.addAndGet(timeNanos);
+        qm.totalWrites.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     /**
@@ -147,6 +187,22 @@ public class StateOperationMetrics {
         totalStateDeletes.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.vsDeletes.incrementAndGet();
+            qm.vsDeleteTimeNanos.addAndGet(timeNanos);
+            qm.totalDeletes.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordValueStateDelete(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.vsDeletes.incrementAndGet();
+        qm.vsDeleteTimeNanos.addAndGet(timeNanos);
+        qm.totalDeletes.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     // ==================== MapState Methods ====================
@@ -162,6 +218,22 @@ public class StateOperationMetrics {
         totalStateReads.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.msReads.incrementAndGet();
+            qm.msReadTimeNanos.addAndGet(timeNanos);
+            qm.totalReads.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordMapStateRead(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.msReads.incrementAndGet();
+        qm.msReadTimeNanos.addAndGet(timeNanos);
+        qm.totalReads.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     /**
@@ -175,6 +247,22 @@ public class StateOperationMetrics {
         totalStateWrites.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.msWrites.incrementAndGet();
+            qm.msWriteTimeNanos.addAndGet(timeNanos);
+            qm.totalWrites.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordMapStateWrite(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.msWrites.incrementAndGet();
+        qm.msWriteTimeNanos.addAndGet(timeNanos);
+        qm.totalWrites.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     /**
@@ -188,6 +276,22 @@ public class StateOperationMetrics {
         totalStateDeletes.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.msDeletes.incrementAndGet();
+            qm.msDeleteTimeNanos.addAndGet(timeNanos);
+            qm.totalDeletes.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordMapStateDelete(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.msDeletes.incrementAndGet();
+        qm.msDeleteTimeNanos.addAndGet(timeNanos);
+        qm.totalDeletes.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     /**
@@ -200,6 +304,20 @@ public class StateOperationMetrics {
         mapStateRangeQueryTimeNanos.addAndGet(timeNanos);
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.msRangeQueries.incrementAndGet();
+            qm.msRangeQueryTimeNanos.addAndGet(timeNanos);
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordMapStateRangeQuery(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.msRangeQueries.incrementAndGet();
+        qm.msRangeQueryTimeNanos.addAndGet(timeNanos);
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     /**
@@ -212,6 +330,20 @@ public class StateOperationMetrics {
         mapStateMergeTimeNanos.addAndGet(timeNanos);
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.msMerges.incrementAndGet();
+            qm.msMergeTimeNanos.addAndGet(timeNanos);
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordMapStateMerge(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.msMerges.incrementAndGet();
+        qm.msMergeTimeNanos.addAndGet(timeNanos);
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     /**
@@ -223,6 +355,18 @@ public class StateOperationMetrics {
         mapStateIterators.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.msIterators.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordMapStateIterator(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.msIterators.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     /**
@@ -235,6 +379,20 @@ public class StateOperationMetrics {
         totalStateDeletes.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.msClears.incrementAndGet();
+            qm.totalDeletes.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordMapStateClear(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.msClears.incrementAndGet();
+        qm.totalDeletes.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     // ==================== ListState Methods ====================
@@ -250,6 +408,22 @@ public class StateOperationMetrics {
         totalStateReads.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.lsReads.incrementAndGet();
+            qm.lsReadTimeNanos.addAndGet(timeNanos);
+            qm.totalReads.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordListStateRead(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.lsReads.incrementAndGet();
+        qm.lsReadTimeNanos.addAndGet(timeNanos);
+        qm.totalReads.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     /**
@@ -263,6 +437,22 @@ public class StateOperationMetrics {
         totalStateWrites.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.lsWrites.incrementAndGet();
+            qm.lsWriteTimeNanos.addAndGet(timeNanos);
+            qm.totalWrites.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordListStateWrite(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.lsWrites.incrementAndGet();
+        qm.lsWriteTimeNanos.addAndGet(timeNanos);
+        qm.totalWrites.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     /**
@@ -276,30 +466,70 @@ public class StateOperationMetrics {
         totalStateDeletes.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.lsDeletes.incrementAndGet();
+            qm.lsDeleteTimeNanos.addAndGet(timeNanos);
+            qm.totalDeletes.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
     }
 
-    /**
-     * Records a ListState add operation.
-     *
-     * @param timeNanos The time taken for the operation in nanoseconds
-     */
+    public static void recordListStateDelete(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.lsDeletes.incrementAndGet();
+        qm.lsDeleteTimeNanos.addAndGet(timeNanos);
+        qm.totalDeletes.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
+    }
+
     public static void recordListStateAdd(long timeNanos) {
         listStateAdds.incrementAndGet();
+        listStateAddTimeNanos.addAndGet(timeNanos);
         totalStateWrites.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.lsAdds.incrementAndGet();
+            qm.lsAddTimeNanos.addAndGet(timeNanos);
+            qm.totalWrites.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
     }
 
-    /**
-     * Records a ListState clear operation.
-     *
-     * @param timeNanos The time taken for the operation in nanoseconds
-     */
+    public static void recordListStateAdd(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.lsAdds.incrementAndGet();
+        qm.lsAddTimeNanos.addAndGet(timeNanos);
+        qm.totalWrites.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
+    }
+
     public static void recordListStateClear(long timeNanos) {
         listStateClears.incrementAndGet();
+        listStateClearTimeNanos.addAndGet(timeNanos);
         totalStateDeletes.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.lsClears.incrementAndGet();
+            qm.lsClearTimeNanos.addAndGet(timeNanos);
+            qm.totalDeletes.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordListStateClear(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.lsClears.incrementAndGet();
+        qm.lsClearTimeNanos.addAndGet(timeNanos);
+        qm.totalDeletes.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     // ==================== PriorityQueue Methods ====================
@@ -315,32 +545,70 @@ public class StateOperationMetrics {
         totalStateReads.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.pqPolls.incrementAndGet();
+            qm.pqPollTimeNanos.addAndGet(timeNanos);
+            qm.totalReads.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
     }
 
-    /**
-     * Records a PriorityQueue add (write) operation.
-     *
-     * @param timeNanos The time taken for the operation in nanoseconds
-     */
+    public static void recordPriorityQueuePoll(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.pqPolls.incrementAndGet();
+        qm.pqPollTimeNanos.addAndGet(timeNanos);
+        qm.totalReads.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
+    }
+
     public static void recordPriorityQueueAdd(long timeNanos) {
         priorityQueueAdds.incrementAndGet();
         priorityQueueAddTimeNanos.addAndGet(timeNanos);
         totalStateWrites.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.pqAdds.incrementAndGet();
+            qm.pqAddTimeNanos.addAndGet(timeNanos);
+            qm.totalWrites.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
     }
 
-    /**
-     * Records a PriorityQueue remove (delete) operation.
-     *
-     * @param timeNanos The time taken for the operation in nanoseconds
-     */
+    public static void recordPriorityQueueAdd(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.pqAdds.incrementAndGet();
+        qm.pqAddTimeNanos.addAndGet(timeNanos);
+        qm.totalWrites.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
+    }
+
     public static void recordPriorityQueueRemove(long timeNanos) {
         priorityQueueRemoves.incrementAndGet();
         priorityQueueRemoveTimeNanos.addAndGet(timeNanos);
         totalStateDeletes.incrementAndGet();
         totalStateOperations.incrementAndGet();
         totalTimeNanos.addAndGet(timeNanos);
+        syncToQueryBucket(qm -> {
+            qm.pqRemoves.incrementAndGet();
+            qm.pqRemoveTimeNanos.addAndGet(timeNanos);
+            qm.totalDeletes.incrementAndGet();
+            qm.totalOps.incrementAndGet();
+            qm.totalTimeNanos.addAndGet(timeNanos);
+        });
+    }
+
+    public static void recordPriorityQueueRemove(long timeNanos, String queryName) {
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(queryName, k -> new QueryMetrics());
+        qm.pqRemoves.incrementAndGet();
+        qm.pqRemoveTimeNanos.addAndGet(timeNanos);
+        qm.totalDeletes.incrementAndGet();
+        qm.totalOps.incrementAndGet();
+        qm.totalTimeNanos.addAndGet(timeNanos);
     }
 
     // ==================== Query Context Methods ====================
@@ -362,6 +630,150 @@ public class StateOperationMetrics {
      */
     public static String getCurrentQuery() {
         return currentQuery;
+    }
+
+    // ==================== QueryMetrics Inner Class (方案B) ====================
+
+    /**
+     * Per-query metrics bucket. All fields mirror the global counters so that
+     * each query's statistics can be viewed independently.
+     */
+    public static class QueryMetrics {
+        // === ValueState ===
+        private final AtomicLong vsReads = new AtomicLong(0);
+        private final AtomicLong vsWrites = new AtomicLong(0);
+        private final AtomicLong vsDeletes = new AtomicLong(0);
+        private final AtomicLong vsReadTimeNanos = new AtomicLong(0);
+        private final AtomicLong vsWriteTimeNanos = new AtomicLong(0);
+        private final AtomicLong vsDeleteTimeNanos = new AtomicLong(0);
+
+        // === MapState ===
+        private final AtomicLong msReads = new AtomicLong(0);
+        private final AtomicLong msWrites = new AtomicLong(0);
+        private final AtomicLong msDeletes = new AtomicLong(0);
+        private final AtomicLong msRangeQueries = new AtomicLong(0);
+        private final AtomicLong msMerges = new AtomicLong(0);
+        private final AtomicLong msIterators = new AtomicLong(0);
+        private final AtomicLong msClears = new AtomicLong(0);
+        private final AtomicLong msReadTimeNanos = new AtomicLong(0);
+        private final AtomicLong msWriteTimeNanos = new AtomicLong(0);
+        private final AtomicLong msDeleteTimeNanos = new AtomicLong(0);
+        private final AtomicLong msRangeQueryTimeNanos = new AtomicLong(0);
+        private final AtomicLong msMergeTimeNanos = new AtomicLong(0);
+
+        // === ListState ===
+        private final AtomicLong lsReads = new AtomicLong(0);
+        private final AtomicLong lsWrites = new AtomicLong(0);
+        private final AtomicLong lsAdds = new AtomicLong(0);
+        private final AtomicLong lsDeletes = new AtomicLong(0);
+        private final AtomicLong lsClears = new AtomicLong(0);
+        private final AtomicLong lsReadTimeNanos = new AtomicLong(0);
+        private final AtomicLong lsWriteTimeNanos = new AtomicLong(0);
+        private final AtomicLong lsAddTimeNanos = new AtomicLong(0);
+        private final AtomicLong lsDeleteTimeNanos = new AtomicLong(0);
+        private final AtomicLong lsClearTimeNanos = new AtomicLong(0);
+
+        // === PriorityQueue ===
+        private final AtomicLong pqPolls = new AtomicLong(0);
+        private final AtomicLong pqAdds = new AtomicLong(0);
+        private final AtomicLong pqRemoves = new AtomicLong(0);
+        private final AtomicLong pqPollTimeNanos = new AtomicLong(0);
+        private final AtomicLong pqAddTimeNanos = new AtomicLong(0);
+        private final AtomicLong pqRemoveTimeNanos = new AtomicLong(0);
+
+        // === Aggregated ===
+        private final AtomicLong totalReads = new AtomicLong(0);
+        private final AtomicLong totalWrites = new AtomicLong(0);
+        private final AtomicLong totalDeletes = new AtomicLong(0);
+        private final AtomicLong totalOps = new AtomicLong(0);
+        private final AtomicLong totalTimeNanos = new AtomicLong(0);
+
+        public void reset() {
+            vsReads.set(0); vsWrites.set(0); vsDeletes.set(0);
+            vsReadTimeNanos.set(0); vsWriteTimeNanos.set(0); vsDeleteTimeNanos.set(0);
+            msReads.set(0); msWrites.set(0); msDeletes.set(0); msRangeQueries.set(0);
+            msMerges.set(0); msIterators.set(0); msClears.set(0);
+            msReadTimeNanos.set(0); msWriteTimeNanos.set(0); msDeleteTimeNanos.set(0);
+            msRangeQueryTimeNanos.set(0); msMergeTimeNanos.set(0);
+            lsReads.set(0); lsWrites.set(0); lsAdds.set(0); lsDeletes.set(0); lsClears.set(0);
+            lsReadTimeNanos.set(0); lsWriteTimeNanos.set(0); lsAddTimeNanos.set(0);
+            lsDeleteTimeNanos.set(0); lsClearTimeNanos.set(0);
+            pqPolls.set(0); pqAdds.set(0); pqRemoves.set(0);
+            pqPollTimeNanos.set(0); pqAddTimeNanos.set(0); pqRemoveTimeNanos.set(0);
+            totalReads.set(0); totalWrites.set(0); totalDeletes.set(0);
+            totalOps.set(0); totalTimeNanos.set(0);
+        }
+
+        public Map<String, Long> toMap() {
+            Map<String, Long> map = new java.util.HashMap<>();
+            map.put("vsReads", vsReads.get());
+            map.put("vsWrites", vsWrites.get());
+            map.put("vsDeletes", vsDeletes.get());
+            map.put("vsReadTimeNanos", vsReadTimeNanos.get());
+            map.put("vsWriteTimeNanos", vsWriteTimeNanos.get());
+            map.put("vsDeleteTimeNanos", vsDeleteTimeNanos.get());
+            map.put("msReads", msReads.get());
+            map.put("msWrites", msWrites.get());
+            map.put("msDeletes", msDeletes.get());
+            map.put("msRangeQueries", msRangeQueries.get());
+            map.put("msMerges", msMerges.get());
+            map.put("msIterators", msIterators.get());
+            map.put("msClears", msClears.get());
+            map.put("msReadTimeNanos", msReadTimeNanos.get());
+            map.put("msWriteTimeNanos", msWriteTimeNanos.get());
+            map.put("msDeleteTimeNanos", msDeleteTimeNanos.get());
+            map.put("msRangeQueryTimeNanos", msRangeQueryTimeNanos.get());
+            map.put("msMergeTimeNanos", msMergeTimeNanos.get());
+            map.put("lsReads", lsReads.get());
+            map.put("lsWrites", lsWrites.get());
+            map.put("lsAdds", lsAdds.get());
+            map.put("lsDeletes", lsDeletes.get());
+            map.put("lsClears", lsClears.get());
+            map.put("lsReadTimeNanos", lsReadTimeNanos.get());
+            map.put("lsWriteTimeNanos", lsWriteTimeNanos.get());
+            map.put("lsAddTimeNanos", lsAddTimeNanos.get());
+            map.put("lsDeleteTimeNanos", lsDeleteTimeNanos.get());
+            map.put("lsClearTimeNanos", lsClearTimeNanos.get());
+            map.put("pqPolls", pqPolls.get());
+            map.put("pqAdds", pqAdds.get());
+            map.put("pqRemoves", pqRemoves.get());
+            map.put("pqPollTimeNanos", pqPollTimeNanos.get());
+            map.put("pqAddTimeNanos", pqAddTimeNanos.get());
+            map.put("pqRemoveTimeNanos", pqRemoveTimeNanos.get());
+            map.put("totalReads", totalReads.get());
+            map.put("totalWrites", totalWrites.get());
+            map.put("totalDeletes", totalDeletes.get());
+            map.put("totalOps", totalOps.get());
+            map.put("totalTimeNanos", totalTimeNanos.get());
+            return Collections.unmodifiableMap(map);
+        }
+    }
+
+    // ==================== syncToQueryBucket Helper (方案B) ====================
+
+    @FunctionalInterface
+    private interface QueryMetricsUpdater {
+        void accept(QueryMetrics qm);
+    }
+
+    private static void syncToQueryBucket(QueryMetricsUpdater updater) {
+        String q = currentQuery;
+        if (q == null || q.isEmpty()) {
+            q = "unknown";
+        }
+        QueryMetrics qm = queryMetricsMap.computeIfAbsent(q, k -> new QueryMetrics());
+        updater.accept(qm);
+    }
+
+    // ==================== Per-Query Getter ====================
+
+    /**
+     * Returns the query metrics map (read-only view).
+     *
+     * @return unmodifiable view of all per-query metrics
+     */
+    public static Map<String, QueryMetrics> getQueryMetricsMap() {
+        return Collections.unmodifiableMap(new ConcurrentHashMap<>(queryMetricsMap));
     }
 
     // ==================== Reset Methods ====================
@@ -396,12 +808,14 @@ public class StateOperationMetrics {
         // ListState
         listStateReads.set(0);
         listStateWrites.set(0);
-        listStateDeletes.set(0);
         listStateAdds.set(0);
+        listStateDeletes.set(0);
         listStateClears.set(0);
         listStateReadTimeNanos.set(0);
         listStateWriteTimeNanos.set(0);
+        listStateAddTimeNanos.set(0);
         listStateDeleteTimeNanos.set(0);
+        listStateClearTimeNanos.set(0);
 
         // PriorityQueue
         priorityQueuePolls.set(0);
@@ -417,6 +831,9 @@ public class StateOperationMetrics {
         totalStateDeletes.set(0);
         totalStateOperations.set(0);
         totalTimeNanos.set(0);
+
+        // Per-query buckets (方案B)
+        queryMetricsMap.values().forEach(QueryMetrics::reset);
 
         sessionStartTime = System.currentTimeMillis();
     }
@@ -444,12 +861,21 @@ public class StateOperationMetrics {
 
     public static long getListStateReads() { return listStateReads.get(); }
     public static long getListStateWrites() { return listStateWrites.get(); }
-    public static long getListStateDeletes() { return listStateDeletes.get(); }
     public static long getListStateAdds() { return listStateAdds.get(); }
+    public static long getListStateDeletes() { return listStateDeletes.get(); }
+    public static long getListStateClears() { return listStateClears.get(); }
+    public static long getListStateReadTimeNanos() { return listStateReadTimeNanos.get(); }
+    public static long getListStateWriteTimeNanos() { return listStateWriteTimeNanos.get(); }
+    public static long getListStateAddTimeNanos() { return listStateAddTimeNanos.get(); }
+    public static long getListStateDeleteTimeNanos() { return listStateDeleteTimeNanos.get(); }
+    public static long getListStateClearTimeNanos() { return listStateClearTimeNanos.get(); }
 
     public static long getPriorityQueuePolls() { return priorityQueuePolls.get(); }
     public static long getPriorityQueueAdds() { return priorityQueueAdds.get(); }
     public static long getPriorityQueueRemoves() { return priorityQueueRemoves.get(); }
+    public static long getPriorityQueuePollTimeNanos() { return priorityQueuePollTimeNanos.get(); }
+    public static long getPriorityQueueAddTimeNanos() { return priorityQueueAddTimeNanos.get(); }
+    public static long getPriorityQueueRemoveTimeNanos() { return priorityQueueRemoveTimeNanos.get(); }
 
     public static long getTotalStateReads() { return totalStateReads.get(); }
     public static long getTotalStateWrites() { return totalStateWrites.get(); }
@@ -460,9 +886,18 @@ public class StateOperationMetrics {
     // ==================== Print/Summary Methods ====================
 
     /**
-     * Prints a summary of all collected metrics to stdout.
+     * Prints a summary of all collected metrics to stdout (global + per-query, 方案B).
      */
     public static void printSummary() {
+        printSummary(null);
+    }
+
+    /**
+     * Prints metrics for a specific query, or all queries if queryName is null.
+     *
+     * @param queryName null prints all queries plus global; non-null prints only that query
+     */
+    public static void printSummary(String queryName) {
         long totalOps = totalStateOperations.get();
         long totalTime = totalTimeNanos.get();
         long duration = System.currentTimeMillis() - sessionStartTime;
@@ -470,13 +905,46 @@ public class StateOperationMetrics {
         System.out.println("================================================================================");
         System.out.println("OmniStateStore State Operation Metrics");
         System.out.println("================================================================================");
-        System.out.println("Query: " + currentQuery);
         System.out.println("Duration: " + duration + " ms");
         System.out.println("Total Time: " + formatNanos(totalTime));
-        System.out.println("--------------------------------------------------------------------------------");
+
+        if (queryName == null) {
+            // Print global summary
+            System.out.println("--------------------------------------------------------------------------------");
+            System.out.println("[GLOBAL SUMMARY] Query: " + currentQuery);
+            printGlobalSummary(totalOps, totalTime);
+
+            // Print per-query summaries
+            if (!queryMetricsMap.isEmpty()) {
+                System.out.println("--------------------------------------------------------------------------------");
+                System.out.println("[PER-QUERY SUMMARY]");
+                queryMetricsMap.forEach((q, m) -> {
+                    System.out.println("  --- Query: " + q + " ---");
+                    printQuerySummary(q, m);
+                });
+            }
+        } else {
+            System.out.println("--------------------------------------------------------------------------------");
+            System.out.println("[QUERY: " + queryName + "]");
+            QueryMetrics m = queryMetricsMap.get(queryName);
+            if (m != null) {
+                printQuerySummary(queryName, m);
+            } else {
+                System.out.println("  (no metrics for query: " + queryName + ")");
+            }
+        }
+
+        System.out.println("================================================================================");
+    }
+
+    private static void printGlobalSummary(long totalOps, long totalTime) {
+        long lsAddTime = listStateAddTimeNanos.get();
+        long lsClearTime = listStateClearTimeNanos.get();
         System.out.println("TOTAL OPERATIONS: " + totalOps);
-        System.out.println("  - Reads:  " + totalStateReads.get() + " (" + getPercentage(totalStateReads.get(), totalOps) + "%, " + getTimePercentage(valueStateReadTimeNanos.get() + mapStateReadTimeNanos.get() + listStateReadTimeNanos.get() + priorityQueuePollTimeNanos.get(), totalTime) + "% time)");
-        System.out.println("  - Writes: " + totalStateWrites.get() + " (" + getPercentage(totalStateWrites.get(), totalOps) + "%, " + getTimePercentage(valueStateWriteTimeNanos.get() + mapStateWriteTimeNanos.get() + listStateWriteTimeNanos.get() + priorityQueueAddTimeNanos.get(), totalTime) + "% time)");
+        System.out.println("  - Reads:  " + totalStateReads.get() + " (" + getPercentage(totalStateReads.get(), totalOps)
+                + "%, " + getTimePercentage(valueStateReadTimeNanos.get() + mapStateReadTimeNanos.get() + listStateReadTimeNanos.get() + priorityQueuePollTimeNanos.get(), totalTime) + "% time)");
+        System.out.println("  - Writes: " + totalStateWrites.get() + " (" + getPercentage(totalStateWrites.get(), totalOps)
+                + "%, " + getTimePercentage(valueStateWriteTimeNanos.get() + mapStateWriteTimeNanos.get() + listStateWriteTimeNanos.get() + priorityQueueAddTimeNanos.get() + lsAddTime, totalTime) + "% time)");
         System.out.println("  - Deletes: " + totalStateDeletes.get() + " (" + getPercentage(totalStateDeletes.get(), totalOps) + "%)");
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("VALUE_STATE:");
@@ -495,36 +963,51 @@ public class StateOperationMetrics {
         System.out.println("LIST_STATE:");
         System.out.println("  - Reads:   count=" + listStateReads.get() + " (" + getPercentage(listStateReads.get(), totalOps) + "%), time=" + formatNanos(listStateReadTimeNanos.get()) + " (" + getTimePercentage(listStateReadTimeNanos.get(), totalTime) + "%), avg=" + avgPerOp(listStateReadTimeNanos.get(), listStateReads.get()));
         System.out.println("  - Writes:  count=" + listStateWrites.get() + " (" + getPercentage(listStateWrites.get(), totalOps) + "%), time=" + formatNanos(listStateWriteTimeNanos.get()) + " (" + getTimePercentage(listStateWriteTimeNanos.get(), totalTime) + "%), avg=" + avgPerOp(listStateWriteTimeNanos.get(), listStateWrites.get()));
-        System.out.println("  - Adds:    count=" + listStateAdds.get() + " (" + getPercentage(listStateAdds.get(), totalOps) + "%)");
+        System.out.println("  - Adds:    count=" + listStateAdds.get() + " (" + getPercentage(listStateAdds.get(), totalOps) + "%), time=" + formatNanos(lsAddTime) + " (" + getTimePercentage(lsAddTime, totalTime) + "%), avg=" + avgPerOp(lsAddTime, listStateAdds.get()));
         System.out.println("  - Deletes: count=" + listStateDeletes.get() + " (" + getPercentage(listStateDeletes.get(), totalOps) + "%), time=" + formatNanos(listStateDeleteTimeNanos.get()) + " (" + getTimePercentage(listStateDeleteTimeNanos.get(), totalTime) + "%), avg=" + avgPerOp(listStateDeleteTimeNanos.get(), listStateDeletes.get()));
+        System.out.println("  - Clears:  count=" + listStateClears.get() + " (" + getPercentage(listStateClears.get(), totalOps) + "%), time=" + formatNanos(lsClearTime) + " (" + getTimePercentage(lsClearTime, totalTime) + "%), avg=" + avgPerOp(lsClearTime, listStateClears.get()));
         System.out.println("--------------------------------------------------------------------------------");
         System.out.println("PRIORITY_QUEUE:");
         System.out.println("  - Polls:   count=" + priorityQueuePolls.get() + " (" + getPercentage(priorityQueuePolls.get(), totalOps) + "%), time=" + formatNanos(priorityQueuePollTimeNanos.get()) + " (" + getTimePercentage(priorityQueuePollTimeNanos.get(), totalTime) + "%), avg=" + avgPerOp(priorityQueuePollTimeNanos.get(), priorityQueuePolls.get()));
         System.out.println("  - Adds:    count=" + priorityQueueAdds.get() + " (" + getPercentage(priorityQueueAdds.get(), totalOps) + "%), time=" + formatNanos(priorityQueueAddTimeNanos.get()) + " (" + getTimePercentage(priorityQueueAddTimeNanos.get(), totalTime) + "%), avg=" + avgPerOp(priorityQueueAddTimeNanos.get(), priorityQueueAdds.get()));
         System.out.println("  - Removes: count=" + priorityQueueRemoves.get() + " (" + getPercentage(priorityQueueRemoves.get(), totalOps) + "%), time=" + formatNanos(priorityQueueRemoveTimeNanos.get()) + " (" + getTimePercentage(priorityQueueRemoveTimeNanos.get(), totalTime) + "%), avg=" + avgPerOp(priorityQueueRemoveTimeNanos.get(), priorityQueueRemoves.get()));
-        System.out.println("================================================================================");
+    }
+
+    private static void printQuerySummary(String queryName, QueryMetrics m) {
+        long totalOps = m.totalOps.get();
+        long totalTime = m.totalTimeNanos.get();
+        System.out.println("  totalOps=" + totalOps + " totalTime=" + formatNanos(totalTime));
+        System.out.println("  [ValueState] reads=" + m.vsReads.get() + " writes=" + m.vsWrites.get() + " deletes=" + m.vsDeletes.get());
+        System.out.println("  [MapState] reads=" + m.msReads.get() + " writes=" + m.msWrites.get() + " deletes=" + m.msDeletes.get()
+                + " rangeQueries=" + m.msRangeQueries.get() + " merges=" + m.msMerges.get() + " iterators=" + m.msIterators.get());
+        System.out.println("  [ListState] reads=" + m.lsReads.get() + " writes=" + m.lsWrites.get()
+                + " adds=" + m.lsAdds.get() + " deletes=" + m.lsDeletes.get() + " clears=" + m.lsClears.get());
+        System.out.println("  [PriorityQueue] polls=" + m.pqPolls.get() + " adds=" + m.pqAdds.get() + " removes=" + m.pqRemoves.get());
     }
 
     /**
-     * Exports metrics to a CSV file.
+     * Exports metrics to a CSV file (方案B: exports all query buckets).
      *
      * @param append Whether to append to existing file (true) or overwrite (false)
      */
     public static void exportToCsv(boolean append) {
-        String timestamp = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());
         String csvFile = "/tmp/omnistate_metrics.csv";
+        String header = "timestamp,query,total_ops,total_time_ms,"
+                + "vs_reads,vs_read_time_ms,vs_writes,vs_write_time_ms,vs_deletes,vs_delete_time_ms,"
+                + "ms_reads,ms_read_time_ms,ms_writes,ms_write_time_ms,ms_deletes,ms_delete_time_ms,"
+                + "ms_range_queries,ms_range_query_time_ms,ms_merges,ms_merge_time_ms,ms_iterators,"
+                + "ls_reads,ls_read_time_ms,ls_writes,ls_write_time_ms,ls_adds,ls_add_time_ms,"
+                + "ls_deletes,ls_delete_time_ms,ls_clears,ls_clear_time_ms,"
+                + "pq_polls,pq_poll_time_ms,pq_adds,pq_add_time_ms,pq_removes,pq_remove_time_ms";
 
         try (PrintWriter writer = new PrintWriter(new FileWriter(csvFile, append))) {
             if (!append) {
-                writer.println("timestamp,query,total_ops,total_time_ms," +
-                        "vs_reads,vs_read_time_ms,vs_writes,vs_write_time_ms,vs_deletes,vs_delete_time_ms," +
-                        "ms_reads,ms_read_time_ms,ms_writes,ms_write_time_ms,ms_deletes,ms_delete_time_ms," +
-                        "ms_range_queries,ms_range_query_time_ms,ms_merges,ms_merge_time_ms,ms_iterators," +
-                        "ls_reads,ls_read_time_ms,ls_writes,ls_write_time_ms,ls_adds,ls_deletes,ls_delete_time_ms," +
-                        "pq_polls,pq_poll_time_ms,pq_adds,pq_add_time_ms,pq_removes,pq_remove_time_ms");
+                writer.println(header);
             }
+            String timestamp = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());
 
-            writer.println(String.format("%s,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d",
+            // Export global row
+            writer.println(String.format("%s,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d",
                     timestamp,
                     currentQuery,
                     totalStateOperations.get(),
@@ -551,8 +1034,11 @@ public class StateOperationMetrics {
                     listStateWrites.get(),
                     listStateWriteTimeNanos.get() / 1_000_000,
                     listStateAdds.get(),
+                    listStateAddTimeNanos.get() / 1_000_000,
                     listStateDeletes.get(),
                     listStateDeleteTimeNanos.get() / 1_000_000,
+                    listStateClears.get(),
+                    listStateClearTimeNanos.get() / 1_000_000,
                     priorityQueuePolls.get(),
                     priorityQueuePollTimeNanos.get() / 1_000_000,
                     priorityQueueAdds.get(),
@@ -560,6 +1046,49 @@ public class StateOperationMetrics {
                     priorityQueueRemoves.get(),
                     priorityQueueRemoveTimeNanos.get() / 1_000_000
             ));
+
+            // Export per-query rows
+            queryMetricsMap.forEach((qName, m) -> {
+                writer.println(String.format("%s,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d",
+                        timestamp,
+                        qName,
+                        m.totalOps.get(),
+                        m.totalTimeNanos.get() / 1_000_000,
+                        m.vsReads.get(),
+                        m.vsReadTimeNanos.get() / 1_000_000,
+                        m.vsWrites.get(),
+                        m.vsWriteTimeNanos.get() / 1_000_000,
+                        m.vsDeletes.get(),
+                        m.vsDeleteTimeNanos.get() / 1_000_000,
+                        m.msReads.get(),
+                        m.msReadTimeNanos.get() / 1_000_000,
+                        m.msWrites.get(),
+                        m.msWriteTimeNanos.get() / 1_000_000,
+                        m.msDeletes.get(),
+                        m.msDeleteTimeNanos.get() / 1_000_000,
+                        m.msRangeQueries.get(),
+                        m.msRangeQueryTimeNanos.get() / 1_000_000,
+                        m.msMerges.get(),
+                        m.msMergeTimeNanos.get() / 1_000_000,
+                        m.msIterators.get(),
+                        m.lsReads.get(),
+                        m.lsReadTimeNanos.get() / 1_000_000,
+                        m.lsWrites.get(),
+                        m.lsWriteTimeNanos.get() / 1_000_000,
+                        m.lsAdds.get(),
+                        m.lsAddTimeNanos.get() / 1_000_000,
+                        m.lsDeletes.get(),
+                        m.lsDeleteTimeNanos.get() / 1_000_000,
+                        m.lsClears.get(),
+                        m.lsClearTimeNanos.get() / 1_000_000,
+                        m.pqPolls.get(),
+                        m.pqPollTimeNanos.get() / 1_000_000,
+                        m.pqAdds.get(),
+                        m.pqAddTimeNanos.get() / 1_000_000,
+                        m.pqRemoves.get(),
+                        m.pqRemoveTimeNanos.get() / 1_000_000
+                ));
+            });
 
             System.out.println("[Metrics] Exported to " + csvFile);
         } catch (IOException e) {
@@ -601,26 +1130,28 @@ public class StateOperationMetrics {
                         long totalTimeMs = totalTimeNanos.get() / 1_000_000;
                         long vsReadTimeMs = valueStateReadTimeNanos.get() / 1_000_000;
                         long vsWriteTimeMs = valueStateWriteTimeNanos.get() / 1_000_000;
+                        long vsDeleteTimeMs = valueStateDeleteTimeNanos.get() / 1_000_000;
                         long msReadTimeMs = mapStateReadTimeNanos.get() / 1_000_000;
                         long msWriteTimeMs = mapStateWriteTimeNanos.get() / 1_000_000;
+                        long msDeleteTimeMs = mapStateDeleteTimeNanos.get() / 1_000_000;
                         long msRangeQTimeMs = mapStateRangeQueryTimeNanos.get() / 1_000_000;
                         long msMergeTimeMs = mapStateMergeTimeNanos.get() / 1_000_000;
                         long lsReadTimeMs = listStateReadTimeNanos.get() / 1_000_000;
                         long lsWriteTimeMs = listStateWriteTimeNanos.get() / 1_000_000;
+                        long lsAddTimeMs = listStateAddTimeNanos.get() / 1_000_000;
                         long lsDeleteTimeMs = listStateDeleteTimeNanos.get() / 1_000_000;
+                        long lsClearTimeMs = listStateClearTimeNanos.get() / 1_000_000;
                         long pqPollTimeMs = priorityQueuePollTimeNanos.get() / 1_000_000;
                         long pqAddTimeMs = priorityQueueAddTimeNanos.get() / 1_000_000;
                         long pqRemoveTimeMs = priorityQueueRemoveTimeNanos.get() / 1_000_000;
-                        long vsDeleteTimeMs = valueStateDeleteTimeNanos.get() / 1_000_000;
-                        long msDeleteTimeMs = mapStateDeleteTimeNanos.get() / 1_000_000;
-                        LOG.info("[StateOpMetrics snapshot] "
-                                + "totalOps={} totalTimeMs={} "
+                        LOG.info("[StateOpMetrics global] "
+                                + "query={} totalOps={} totalTimeMs={} "
                                 + "vsRead={} vsReadTimeMs={} vsWrite={} vsWriteTimeMs={} vsDelete={} vsDeleteTimeMs={} "
                                 + "msRead={} msReadTimeMs={} msWrite={} msWriteTimeMs={} msDelete={} msDeleteTimeMs={} "
                                 + "msRangeQ={} msRangeQTimeMs={} msMerge={} msMergeTimeMs={} "
-                                + "lsRead={} lsReadTimeMs={} lsWrite={} lsWriteTimeMs={} lsDelete={} lsDeleteTimeMs={} "
+                                + "lsRead={} lsReadTimeMs={} lsWrite={} lsWriteTimeMs={} lsAdd={} lsAddTimeMs={} lsDelete={} lsDeleteTimeMs={} lsClear={} lsClearTimeMs={} "
                                 + "pqPoll={} pqPollTimeMs={} pqAdd={} pqAddTimeMs={} pqRemove={} pqRemoveTimeMs={}",
-                                total, totalTimeMs,
+                                currentQuery, total, totalTimeMs,
                                 valueStateReads.get(), vsReadTimeMs,
                                 valueStateWrites.get(), vsWriteTimeMs,
                                 valueStateDeletes.get(), vsDeleteTimeMs,
@@ -631,10 +1162,28 @@ public class StateOperationMetrics {
                                 mapStateMerges.get(), msMergeTimeMs,
                                 listStateReads.get(), lsReadTimeMs,
                                 listStateWrites.get(), lsWriteTimeMs,
+                                listStateAdds.get(), lsAddTimeMs,
                                 listStateDeletes.get(), lsDeleteTimeMs,
+                                listStateClears.get(), lsClearTimeMs,
                                 priorityQueuePolls.get(), pqPollTimeMs,
                                 priorityQueueAdds.get(), pqAddTimeMs,
                                 priorityQueueRemoves.get(), pqRemoveTimeMs);
+                        // Per-query snapshot (方案B)
+                        queryMetricsMap.forEach((qName, m) -> {
+                            LOG.info("[StateOpMetrics query={}] "
+                                    + "totalOps={} totalTimeMs={} "
+                                    + "vsRead={} vsWrite={} vsDelete={} "
+                                    + "msRead={} msWrite={} msDelete={} msRangeQ={} msMerge={} msIterators={} "
+                                    + "lsRead={} lsWrite={} lsAdd={} lsDelete={} lsClear={} "
+                                    + "pqPoll={} pqAdd={} pqRemove={}",
+                                    qName, m.totalOps.get(), m.totalTimeNanos.get() / 1_000_000,
+                                    m.vsReads.get(), m.vsWrites.get(), m.vsDeletes.get(),
+                                    m.msReads.get(), m.msWrites.get(), m.msDeletes.get(),
+                                    m.msRangeQueries.get(), m.msMerges.get(), m.msIterators.get(),
+                                    m.lsReads.get(), m.lsWrites.get(), m.lsAdds.get(),
+                                    m.lsDeletes.get(), m.lsClears.get(),
+                                    m.pqPolls.get(), m.pqAdds.get(), m.pqRemoves.get());
+                        });
                     }
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
