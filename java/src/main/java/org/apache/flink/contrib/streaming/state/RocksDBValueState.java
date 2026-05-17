@@ -37,6 +37,7 @@ import java.io.IOException;
 
 import com.huawei.falcon.state.cache.FalconException;
 import com.huawei.falcon.state.cache.FalconValueState;
+import com.huawei.falcon.metrics.StateOperationMetrics;
 
 /**
  * {@link ValueState} implementation that stores state in RocksDB.
@@ -89,6 +90,7 @@ public class RocksDBValueState<K, N, V> extends AbstractRocksDBState<K, N, V>
 
     @Override
     public V value() {
+        long startTime = System.nanoTime();
         try {
             byte[] valueBytes;
             if (falcon.isFalconCacheOpen()) {
@@ -104,11 +106,14 @@ public class RocksDBValueState<K, N, V> extends AbstractRocksDBState<K, N, V>
             return valueSerializer.deserialize(dataInputView);
         } catch (IOException | RocksDBException | FalconException e) {
             throw new FlinkRuntimeException("Error while retrieving data from Falcon and RocksDB.", e);
+        } finally {
+            StateOperationMetrics.recordValueStateRead(System.nanoTime() - startTime);
         }
     }
 
     @Override
     public void update(V value) {
+        long startTime = System.nanoTime();
         if (value == null) {
             clear();
             return;
@@ -130,10 +135,13 @@ public class RocksDBValueState<K, N, V> extends AbstractRocksDBState<K, N, V>
             }
         } catch (Exception e) {
             throw new FlinkRuntimeException("Error while adding data to RocksDB", e);
+        } finally {
+            StateOperationMetrics.recordValueStateWrite(System.nanoTime() - startTime);
         }
     }
 
     public void clear() {
+        long startTime = System.nanoTime();
         try {
             if (falcon.isFalconCacheOpen()) {
                 falcon.delete(columnFamily, writeOptions, serializeCurrentKeyWithGroupAndNamespace());
@@ -143,6 +151,8 @@ public class RocksDBValueState<K, N, V> extends AbstractRocksDBState<K, N, V>
 
         } catch (RocksDBException | FalconException e) {
             throw new FlinkRuntimeException("Error while removing entry from RocksDB", e);
+        } finally {
+            StateOperationMetrics.recordValueStateDelete(System.nanoTime() - startTime);
         }
     }
 

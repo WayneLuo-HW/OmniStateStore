@@ -20,3 +20,25 @@ version.txt
 flamegraphs/
 cpp/build/
 java/target/
+
+# Runtime scripts & results (do not commit)
+run_nexmark_omni.sh
+run_nexmark_q.sh
+start_omnistate_cluster.sh
+tm-entrypoint.sh
+docker-compose-omnistate.yml
+stateCount.md
+profile_q4.sh
+static_cg_to_d3.py
+
+# Scripts temp dirs
+scripts/__pycache__/
+scripts/callgraphs/
+scripts/flamegraphs/
+scripts/static-callgraph/
+
+# Docs (runtime logs & run results)
+docs/zh/NEXMARK_Q5_FIX_LOG.md
+
+# Build outputs
+logs/

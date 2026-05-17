@@ -1,6 +1,5 @@
 package com.huawei.falcon.state.cache;
 
-import java.io.IOException;
 import java.util.concurrent.atomic.AtomicReference;
 
 import org.apache.flink.configuration.GlobalConfiguration;
@@ -23,30 +22,62 @@ public class FalconValueState implements AutoCloseable {
     private enum FalconLibState {
         NOT_LOADED,
         LOADING,
-        LOADED
+        LOADED,
+        FAILED
     }
 
-    private static AtomicReference<FalconLibState> libraryLoaded = new AtomicReference<>(FalconLibState.NOT_LOADED);
+    private static final AtomicReference<FalconLibState> libraryLoaded = new AtomicReference<>(FalconLibState.NOT_LOADED);
 
-    static {
-        System.out.println("[FALCON] trying to load falcon dynamic library.");
-        FalconValueState.loadFalconLibrary();
-        System.out.println("[FALCON] successfully loaded falcon dynamic library.");
-    }
+    private static volatile String loadFailureReason;
 
     private long falconHandle_;          // falcon handle, which is used to construct c++ falcon cache
     private final long rocksdbHandle_;   // rocksdb handle, which can be converted to c++ RocksDB*
 
     public FalconValueState(RocksDB db) {
+        ensureLibraryLoaded();
         final double cacheBypassThreshold = GlobalConfiguration.loadConfiguration().get(
             ConfigOptions.key("state.backend.rocksdb.falcon.state-cache-bypass-hitRatio")
                 .doubleType()
                 .defaultValue(-1.0)
                 .withDescription("If falcon cache hitRatio is less than the given value, then bypass falcon cache.")
         );
-        // init falcon cache (set cache bypass threshold), and get handle of falcon cache.
         this.falconHandle_ = initFalconCache(cacheBypassThreshold);
         this.rocksdbHandle_ = db.getNativeHandle();
+    }
+
+    private static void ensureLibraryLoaded() {
+        if (libraryLoaded.get() == FalconLibState.LOADED) {
+            return;
+        }
+        if (libraryLoaded.get() == FalconLibState.FAILED) {
+            throw new IllegalStateException("[FALCON] native library failed to load: " + loadFailureReason);
+        }
+        if (libraryLoaded.compareAndSet(FalconLibState.NOT_LOADED, FalconLibState.LOADING)) {
+            try {
+                System.out.println("[FALCON] loading falcon dynamic library...");
+                FalconLibLoader.getInstance().loadLibrary();
+                libraryLoaded.set(FalconLibState.LOADED);
+                System.out.println("[FALCON] falcon dynamic library loaded successfully.");
+            } catch (Throwable t) {
+                loadFailureReason = t.getClass().getName() + ": " + t.getMessage();
+                libraryLoaded.set(FalconLibState.FAILED);
+                System.err.println("[FALCON] FAILED to load falcon dynamic library: " + loadFailureReason);
+                t.printStackTrace();
+                throw new IllegalStateException("[FALCON] native library load failed: " + loadFailureReason, t);
+            }
+            return;
+        }
+        while (libraryLoaded.get() == FalconLibState.LOADING) {
+            try {
+                sleep(10);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
+        if (libraryLoaded.get() == FalconLibState.FAILED) {
+            throw new IllegalStateException("[FALCON] native library failed to load: " + loadFailureReason);
+        }
     }
 
     @Override
@@ -54,38 +85,6 @@ public class FalconValueState implements AutoCloseable {
         if (falconHandle_ != 0) {
             destroyFalconCache(falconHandle_);  // initFalconCache will new, and destroyFalconCache will delete
             falconHandle_ = 0;
-        }
-    }
-
-    /**
-     * Load Falcon dynamic library files, calling this method twice will have no effect. This method try to load falcon
-     * library from inside jar.
-     */
-    public static void loadFalconLibrary() {
-        // If falcon lib has been loaded, just return
-        if (libraryLoaded.get() == FalconLibState.LOADED) {
-            return;
-        }
-
-        // If falcon lib has not been loaded, modify its status as LOADING
-        if (libraryLoaded.compareAndSet(FalconLibState.NOT_LOADED, FalconLibState.LOADING)) {
-            try {
-                FalconLibLoader.getInstance().loadLibrary();  // try to load from inside jar
-            } catch (final IOException e) {
-                libraryLoaded.set(FalconLibState.NOT_LOADED);
-                throw new RuntimeException("[FALCON] unable to load falcon shared library", e);
-            }
-            libraryLoaded.set(FalconLibState.LOADED);
-            return;
-        }
-
-        // Spin waiting for falcon lib been successfully loaded
-        while (libraryLoaded.get() == FalconLibState.LOADING) {
-            try {
-                sleep(10);
-            } catch(InterruptedException e) {
-                // ignore
-            }
         }
     }
 

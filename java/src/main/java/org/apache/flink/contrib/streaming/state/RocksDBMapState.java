@@ -58,6 +58,7 @@ import java.util.Map;
 
 import static org.apache.flink.util.Preconditions.checkArgument;
 import com.huawei.falcon.state.merge.MergeableState;
+import com.huawei.falcon.metrics.StateOperationMetrics;
 import static com.huawei.falcon.state.RocksDBOptOptionsFactory.USE_RANGE_FILTER;
 import static com.huawei.falcon.state.RocksDBRuntimeOption.custom_factory;
 import static com.huawei.falcon.state.RocksDBRuntimeOption.prefixLength;
@@ -157,38 +158,52 @@ class RocksDBMapState<K, N, UK, UV> extends AbstractRocksDBState<K, N, Map<UK, U
 
     @Override
     public UV get(UK userKey) throws IOException, RocksDBException {
-        byte[] rawKeyBytes =
-                serializeCurrentKeyWithGroupAndNamespacePlusUserKey(userKey, userKeySerializer);
-        byte[] rawValueBytes = backend.db.get(columnFamily, rawKeyBytes);
+        long startTime = System.nanoTime();
+        try {
+            byte[] rawKeyBytes =
+                    serializeCurrentKeyWithGroupAndNamespacePlusUserKey(userKey, userKeySerializer);
+            byte[] rawValueBytes = backend.db.get(columnFamily, rawKeyBytes);
 
-        return (rawValueBytes == null
-                ? null
-                : deserializeUserValue(
-                        dataInputView, rawValueBytes, userValueSerializer, supportsNullValue));
+            return (rawValueBytes == null
+                    ? null
+                    : deserializeUserValue(
+                            dataInputView, rawValueBytes, userValueSerializer, supportsNullValue));
+        } finally {
+            StateOperationMetrics.recordMapStateRead(System.nanoTime() - startTime);
+        }
     }
 
     @Override
     public void put(UK userKey, UV userValue) throws IOException, RocksDBException {
+        long startTime = System.nanoTime();
+        try {
+            byte[] rawKeyBytes =
+                    serializeCurrentKeyWithGroupAndNamespacePlusUserKey(userKey, userKeySerializer);
+            byte[] rawValueBytes =
+                    supportsNullValue
+                            ? serializeValueNullSensitive(userValue, userValueSerializer)
+                            : serializeValue(userValue, userValueSerializer);
 
-        byte[] rawKeyBytes =
-                serializeCurrentKeyWithGroupAndNamespacePlusUserKey(userKey, userKeySerializer);
-        byte[] rawValueBytes =
-                supportsNullValue
-                        ? serializeValueNullSensitive(userValue, userValueSerializer)
-                        : serializeValue(userValue, userValueSerializer);
-
-        backend.db.put(columnFamily, writeOptions, rawKeyBytes, rawValueBytes);
+            backend.db.put(columnFamily, writeOptions, rawKeyBytes, rawValueBytes);
+        } finally {
+            StateOperationMetrics.recordMapStateWrite(System.nanoTime() - startTime);
+        }
     }
 
     @Override
     public void merge(UK key, UV operand) throws IOException, RocksDBException {
-        byte[] rawKeyBytes =
-                serializeCurrentKeyWithGroupAndNamespacePlusUserKey(key, userKeySerializer);
-        byte[] rawOperandBytes =
-                supportsNullValue
-                        ? serializeValueNullSensitive(operand, userValueSerializer)
-                        : serializeValue(operand, userValueSerializer);
-        backend.db.merge(columnFamily, writeOptions, rawKeyBytes, rawOperandBytes);
+        long startTime = System.nanoTime();
+        try {
+            byte[] rawKeyBytes =
+                    serializeCurrentKeyWithGroupAndNamespacePlusUserKey(key, userKeySerializer);
+            byte[] rawOperandBytes =
+                    supportsNullValue
+                            ? serializeValueNullSensitive(operand, userValueSerializer)
+                            : serializeValue(operand, userValueSerializer);
+            backend.db.merge(columnFamily, writeOptions, rawKeyBytes, rawOperandBytes);
+        } finally {
+            StateOperationMetrics.recordMapStateMerge(System.nanoTime() - startTime);
+        }
     }
 
     @Override
@@ -213,10 +228,15 @@ class RocksDBMapState<K, N, UK, UV> extends AbstractRocksDBState<K, N, Map<UK, U
 
     @Override
     public void remove(UK userKey) throws IOException, RocksDBException {
-        byte[] rawKeyBytes =
-                serializeCurrentKeyWithGroupAndNamespacePlusUserKey(userKey, userKeySerializer);
+        long startTime = System.nanoTime();
+        try {
+            byte[] rawKeyBytes =
+                    serializeCurrentKeyWithGroupAndNamespacePlusUserKey(userKey, userKeySerializer);
 
-        backend.db.delete(columnFamily, writeOptions, rawKeyBytes);
+            backend.db.delete(columnFamily, writeOptions, rawKeyBytes);
+        } finally {
+            StateOperationMetrics.recordMapStateDelete(System.nanoTime() - startTime);
+        }
     }
 
     @Override
@@ -309,6 +329,7 @@ class RocksDBMapState<K, N, UK, UV> extends AbstractRocksDBState<K, N, Map<UK, U
     @Override
     public Iterator<Map.Entry<UK, UV>> iterator() {
         final byte[] prefixBytes = serializeCurrentKeyWithGroupAndNamespace();
+        StateOperationMetrics.recordMapStateIterator(0);
 
         return new RocksDBMapIterator<Map.Entry<UK, UV>>(
                 backend.db, prefixBytes, userKeySerializer, userValueSerializer, dataInputView) {
@@ -335,36 +356,41 @@ class RocksDBMapState<K, N, UK, UV> extends AbstractRocksDBState<K, N, Map<UK, U
 
     @Override
     public void clear() {
-        final byte[] keyPrefixBytes = serializeCurrentKeyWithGroupAndNamespace();
+        long startTime = System.nanoTime();
+        try {
+            final byte[] keyPrefixBytes = serializeCurrentKeyWithGroupAndNamespace();
 
-        if (useRangeFilter && factoryValid && keyPrefixBytes.length >= currentPrefixLength) {
-            mapStateReadOption.setTotalOrderSeek(false); // only used for the first
-        } else {
-            mapStateReadOption.setTotalOrderSeek(true);
-        }
+            if (useRangeFilter && factoryValid && keyPrefixBytes.length >= currentPrefixLength) {
+                mapStateReadOption.setTotalOrderSeek(false); // only used for the first
+            } else {
+                mapStateReadOption.setTotalOrderSeek(true);
+            }
 
-        try (RocksIteratorWrapper iterator =
-                        RocksDBOperationUtils.getRocksIterator(
-                                backend.db, columnFamily, mapStateReadOption);
-                RocksDBWriteBatchWrapper rocksDBWriteBatchWrapper =
-                        new RocksDBWriteBatchWrapper(
-                                backend.db,
-                                backend.getWriteOptions(),
-                                backend.getWriteBatchSize())) {
+            try (RocksIteratorWrapper iterator =
+                            RocksDBOperationUtils.getRocksIterator(
+                                    backend.db, columnFamily, mapStateReadOption);
+                    RocksDBWriteBatchWrapper rocksDBWriteBatchWrapper =
+                            new RocksDBWriteBatchWrapper(
+                                    backend.db,
+                                    backend.getWriteOptions(),
+                                    backend.getWriteBatchSize())) {
 
-            iterator.seek(keyPrefixBytes);
+                iterator.seek(keyPrefixBytes);
 
-            while (iterator.isValid()) {
-                byte[] keyBytes = iterator.key();
-                if (startWithKeyPrefix(keyPrefixBytes, keyBytes)) {
-                    rocksDBWriteBatchWrapper.remove(columnFamily, keyBytes);
-                } else {
-                    break;
+                while (iterator.isValid()) {
+                    byte[] keyBytes = iterator.key();
+                    if (startWithKeyPrefix(keyPrefixBytes, keyBytes)) {
+                        rocksDBWriteBatchWrapper.remove(columnFamily, keyBytes);
+                    } else {
+                        break;
+                    }
+                    iterator.next();
                 }
-                iterator.next();
             }
         } catch (RocksDBException e) {
             throw new FlinkRuntimeException("Error while cleaning the state in RocksDB.", e);
+        } finally {
+            StateOperationMetrics.recordMapStateClear(System.nanoTime() - startTime);
         }
     }
 
@@ -695,74 +721,79 @@ class RocksDBMapState<K, N, UK, UV> extends AbstractRocksDBState<K, N, Map<UK, U
         }
 
         private void loadCache() {
-            if (cacheIndex > cacheEntries.size()) {
-                throw new IllegalStateException();
-            }
-
-            // Load cache entries only when the cache is empty and there still exist unread entries
-            if (cacheIndex < cacheEntries.size() || expired) {
-                return;
-            }
-
-            // use try-with-resources to ensure RocksIterator can be release even some runtime
-            // exception
-            // occurred in the below code block.
-            if (useRangeFilter && factoryValid && currentEntry == null && keyPrefixBytes.length >= currentPrefixLength) {
-                mapStateReadOption.setTotalOrderSeek(false); // only used for the first
-            } else {
-                mapStateReadOption.setTotalOrderSeek(true);
-            }
-
-            try (RocksIteratorWrapper iterator =
-                    RocksDBOperationUtils.getRocksIterator(
-                            db, columnFamily, mapStateReadOption)) {
-
-                /*
-                 * The iteration starts from the prefix bytes at the first loading. After #nextEntry() is called,
-                 * the currentEntry points to the last returned entry, and at that time, we will start
-                 * the iterating from currentEntry if reloading cache is needed.
-                 */
-                byte[] startBytes =
-                        (currentEntry == null ? keyPrefixBytes : currentEntry.rawKeyBytes);
-
-                cacheEntries.clear();
-                cacheIndex = 0;
-
-                iterator.seek(startBytes);
-
-                /*
-                 * If the entry pointing to the current position is not removed, it will be the first entry in the
-                 * new iterating. Skip it to avoid redundant access in such cases.
-                 */
-                if (currentEntry != null && !currentEntry.deleted) {
-                    iterator.next();
+            long startTime = System.nanoTime();
+            try {
+                if (cacheIndex > cacheEntries.size()) {
+                    throw new IllegalStateException();
                 }
 
-                while (true) {
-                    if (!iterator.isValid()
-                            || !startWithKeyPrefix(keyPrefixBytes, iterator.key())) {
-                        expired = true;
-                        break;
-                    }
-
-                    if (cacheEntries.size() >= CACHE_SIZE_LIMIT) {
-                        break;
-                    }
-
-                    RocksDBMapEntry entry =
-                            new RocksDBMapEntry(
-                                    db,
-                                    keyPrefixBytes.length,
-                                    iterator.key(),
-                                    iterator.value(),
-                                    keySerializer,
-                                    valueSerializer,
-                                    dataInputView);
-
-                    cacheEntries.add(entry);
-
-                    iterator.next();
+                // Load cache entries only when the cache is empty and there still exist unread entries
+                if (cacheIndex < cacheEntries.size() || expired) {
+                    return;
                 }
+
+                // use try-with-resources to ensure RocksIterator can be release even some runtime
+                // exception
+                // occurred in the below code block.
+                if (useRangeFilter && factoryValid && currentEntry == null && keyPrefixBytes.length >= currentPrefixLength) {
+                    mapStateReadOption.setTotalOrderSeek(false); // only used for the first
+                } else {
+                    mapStateReadOption.setTotalOrderSeek(true);
+                }
+
+                try (RocksIteratorWrapper iterator =
+                        RocksDBOperationUtils.getRocksIterator(
+                                db, columnFamily, mapStateReadOption)) {
+
+                    /*
+                     * The iteration starts from the prefix bytes at the first loading. After #nextEntry() is called,
+                     * the currentEntry points to the last returned entry, and at that time, we will start
+                     * the iterating from currentEntry if reloading cache is needed.
+                     */
+                    byte[] startBytes =
+                            (currentEntry == null ? keyPrefixBytes : currentEntry.rawKeyBytes);
+
+                    cacheEntries.clear();
+                    cacheIndex = 0;
+
+                    iterator.seek(startBytes);
+
+                    /*
+                     * If the entry pointing to the current position is not removed, it will be the first entry in the
+                     * new iterating. Skip it to avoid redundant access in such cases.
+                     */
+                    if (currentEntry != null && !currentEntry.deleted) {
+                        iterator.next();
+                    }
+
+                    while (true) {
+                        if (!iterator.isValid()
+                                || !startWithKeyPrefix(keyPrefixBytes, iterator.key())) {
+                            expired = true;
+                            break;
+                        }
+
+                        if (cacheEntries.size() >= CACHE_SIZE_LIMIT) {
+                            break;
+                        }
+
+                        RocksDBMapEntry entry =
+                                new RocksDBMapEntry(
+                                        db,
+                                        keyPrefixBytes.length,
+                                        iterator.key(),
+                                        iterator.value(),
+                                        keySerializer,
+                                        valueSerializer,
+                                        dataInputView);
+
+                        cacheEntries.add(entry);
+
+                        iterator.next();
+                    }
+                }
+            } finally {
+                StateOperationMetrics.recordMapStateRangeQuery(System.nanoTime() - startTime);
             }
         }
     }
