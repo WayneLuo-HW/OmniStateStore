@@ -9,15 +9,14 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include "test_boost_hashmap.h"
-
 #include <random>
 
 #include "../../ut_main.h"
-#include "binary/query_binary.h"
 #include "include/binary_data.h"
+#include "binary/query_binary.h"
 #include "test_utils.h"
 #include "unordered_map"
+#include "test_boost_hashmap.h"
 
 using namespace ock::bss;
 MemManagerRef TestBoostHashMap::mMemManager = nullptr;

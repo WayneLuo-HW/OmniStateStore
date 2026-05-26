@@ -9,9 +9,8 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include "include/compress_algo.h"
-
 #include "common/bss_log.h"
+#include "include/compress_algo.h"
 
 namespace ock {
 namespace bss {

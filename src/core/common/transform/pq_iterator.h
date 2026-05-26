@@ -13,11 +13,10 @@
 #define BOOST_SS_SKIPLIST_TRANSFORMER_H
 
 #include <set>
-
 #include "binary/key_value.h"
 #include "binary/query_binary.h"
-#include "fresh_table/memory/skiplist.h"
 #include "include/binary_data.h"
+#include "fresh_table/memory/skiplist.h"
 
 namespace ock {
 namespace bss {

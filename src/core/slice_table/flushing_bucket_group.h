@@ -12,8 +12,8 @@
 #ifndef BOOST_SS_FLUSHINGBUCKETGROUP_H
 #define BOOST_SS_FLUSHINGBUCKETGROUP_H
 
-#include <memory>
 #include <vector>
+#include <memory>
 
 #include "memory/full_sort_evictor.h"
 #include "slice_table/slice/data_slice.h"

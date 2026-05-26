@@ -10,7 +10,6 @@
  */
 
 #include "pending_snapshot_operator_coordinator.h"
-
 #include "fresh_table_snapshot_operator.h"
 #include "slice_table_snapshot_operator.h"
 #include "snapshot_meta.h"

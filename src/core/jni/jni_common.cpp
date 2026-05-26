@@ -10,7 +10,6 @@
  */
 
 #include "jni_common.h"
-
 #include "com_huawei_ock_bss_table_KListTableImpl.h"
 #include "common/jvm_instance.h"
 

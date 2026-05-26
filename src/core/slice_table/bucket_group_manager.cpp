@@ -10,7 +10,6 @@
  */
 
 #include "bucket_group_manager.h"
-
 #include "common/bss_log.h"
 
 namespace ock {

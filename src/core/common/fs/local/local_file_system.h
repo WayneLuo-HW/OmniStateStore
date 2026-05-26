@@ -12,16 +12,15 @@
 #ifndef BOOST_SS_LOCAL_FILE_SYSTEM_H
 #define BOOST_SS_LOCAL_FILE_SYSTEM_H
 
+#include <memory>
+#include <string>
 #include <fcntl.h>
 #include <sys/epoll.h>
 #include <sys/mman.h>
 #include <unistd.h>
 
-#include <memory>
-#include <string>
-
-#include "common/fs/file_system.h"
 #include "common/path.h"
+#include "common/fs/file_system.h"
 
 namespace ock {
 namespace bss {

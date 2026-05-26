@@ -13,7 +13,6 @@
 #define BOOST_SS_LOCK_H
 
 #include <pthread.h>
-
 #include <atomic>
 
 namespace ock {

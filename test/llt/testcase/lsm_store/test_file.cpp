@@ -9,14 +9,13 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include "test_file.h"
-
 #include <iostream>
 #include <vector>
 
-#include "binary/query_binary.h"
 #include "include/bss_types.h"
 #include "include/config.h"
+#include "binary/query_binary.h"
+#include "test_file.h"
 
 using namespace ock::bss;
 

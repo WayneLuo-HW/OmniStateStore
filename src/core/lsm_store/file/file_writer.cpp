@@ -9,14 +9,13 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include "file_writer.h"
-
 #include <functional>
 
+#include "include/compress_algo.h"
 #include "compressor_utils.h"
 #include "file_structure.h"
-#include "include/compress_algo.h"
 #include "lsm_store/block/index_block_writer.h"
+#include "file_writer.h"
 
 namespace ock {
 namespace bss {

@@ -13,27 +13,26 @@
 #define BOOST_STATE_STORE_KV_TEST_UTILS_H
 
 #include <glob.h>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <unistd.h>
-
-#include <atomic>
 #include <climits>
 #include <csignal>
-#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
-#include <deque>
-#include <fstream>
-#include <iostream>
-#include <memory>
-#include <mutex>
-#include <queue>
-#include <random>
-#include <sstream>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <cstdint>
 #include <string>
+#include <sstream>
+#include <iostream>
+#include <deque>
 #include <thread>
+#include <random>
 #include <unordered_map>
+#include <queue>
+#include <atomic>
+#include <mutex>
+#include <memory>
+#include <fstream>
 
 #include "gtest/gtest.h"
 #include "securec.h"
@@ -41,8 +40,8 @@
 #define private public
 #define protected public
 
-#include "../fuzz_main.h"
 #include "include/bss_types.h"
+#include "../fuzz_main.h"
 
 namespace ock {
 namespace bss {

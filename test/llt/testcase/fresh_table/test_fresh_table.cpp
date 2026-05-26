@@ -10,7 +10,6 @@
  */
 
 #include "test_fresh_table.h"
-
 #include "boost_state_db_impl.h"
 #include "boost_state_dbgroup.h"
 

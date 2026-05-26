@@ -11,14 +11,13 @@
 
 #ifndef BLOB_INDEX_BLOCK_WRITER_H
 #define BLOB_INDEX_BLOCK_WRITER_H
-#include <bss_err.h>
-#include <bss_types.h>
-
 #include <vector>
 
+#include <bss_err.h>
+#include <bss_types.h>
 #include "binary/byte_buffer.h"
-#include "blob_data_block_meta.h"
 #include "util/bss_lock.h"
+#include "blob_data_block_meta.h"
 
 namespace ock {
 namespace bss {

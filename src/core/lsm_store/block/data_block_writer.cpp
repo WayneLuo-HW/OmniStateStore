@@ -10,7 +10,6 @@
  */
 
 #include "data_block_writer.h"
-
 #include "common/util/var_encoding_util.h"
 #include "data_block.h"
 #include "lsm_store/key/full_key_util.h"

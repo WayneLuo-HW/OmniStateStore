@@ -14,8 +14,8 @@
 
 #include <jni.h>
 
-#include "bss_log.h"
 #include "include/bss_err.h"
+#include "bss_log.h"
 
 namespace ock {
 namespace bss {

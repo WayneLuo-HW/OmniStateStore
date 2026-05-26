@@ -12,8 +12,8 @@
 #ifndef BOOST_SS_INDEX_BLOCK_STAT_H
 #define BOOST_SS_INDEX_BLOCK_STAT_H
 
-#include <memory>
 #include <vector>
+#include <memory>
 
 namespace ock {
 namespace bss {

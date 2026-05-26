@@ -9,19 +9,18 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include "test_slice.h"
-
 #include <iostream>
 #include <random>
 #include <vector>
 
-#include "binary/query_binary.h"
-#include "generator.h"
 #include "include/bss_err.h"
 #include "include/bss_types.h"
+#include "binary/query_binary.h"
+#include "generator.h"
 #include "slice_table/binary/byte_buffer.h"
 #include "slice_table/slice/slice.h"
 #include "test_slice_table.h"
+#include "test_slice.h"
 
 using namespace ock::bss;
 

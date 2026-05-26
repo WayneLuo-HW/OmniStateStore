@@ -13,16 +13,15 @@
 #define BOOST_STATE_STORE_LOG_H
 
 #include <sys/time.h>
-
 #include <cstdint>
 #include <cstring>
 #include <sstream>
 #include <utility>
 
-#include "common/bss_def.h"
-#include "common/util/timestamp_util.h"
 #include "spdlog/common.h"
 #include "spdlog/spdlog.h"
+#include "common/bss_def.h"
+#include "common/util/timestamp_util.h"
 
 namespace ock {
 namespace bss {

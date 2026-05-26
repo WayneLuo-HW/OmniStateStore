@@ -13,7 +13,6 @@
 #define BOOST_SS_AUTO_CLOSEABLE_H
 
 #include <malloc.h>
-
 #include <atomic>
 
 namespace ock {

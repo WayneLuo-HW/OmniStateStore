@@ -10,7 +10,6 @@
  */
 
 #include "data_block_index_writer.h"
-
 #include "lsm_store/key/full_key_util.h"
 
 namespace ock {

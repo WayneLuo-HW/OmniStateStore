@@ -12,7 +12,6 @@
 #ifndef BLOB_FILE_WRITER_H
 #define BLOB_FILE_WRITER_H
 #include <bss_err.h>
-
 #include "blob_data_block.h"
 #include "blob_file_meta.h"
 #include "blob_file_reader.h"

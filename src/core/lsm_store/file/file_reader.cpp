@@ -10,7 +10,6 @@
  */
 
 #include "file_reader.h"
-
 #include "block/index_block_writer.h"
 #include "compressor_utils.h"
 #include "file_address_util.h"

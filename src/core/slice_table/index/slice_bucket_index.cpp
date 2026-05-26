@@ -9,12 +9,11 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include "slice_bucket_index.h"
-
 #include <memory>
 
 #include "common/bss_log.h"
 #include "common/util/bss_math.h"
+#include "slice_bucket_index.h"
 
 namespace ock {
 namespace bss {

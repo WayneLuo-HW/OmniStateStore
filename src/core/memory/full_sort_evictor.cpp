@@ -9,12 +9,11 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include "full_sort_evictor.h"
-
 #include <algorithm>
 #include <limits>
 
 #include "slice_table/bucket_group_flush_task.h"
+#include "full_sort_evictor.h"
 
 namespace ock {
 namespace bss {

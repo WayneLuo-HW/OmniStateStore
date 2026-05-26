@@ -12,11 +12,10 @@
 #ifndef BLOB_DATA_BLOCK_WRITER_H
 #define BLOB_DATA_BLOCK_WRITER_H
 
-#include <buffer.h>
-
 #include <cstdint>
 #include <vector>
 
+#include <buffer.h>
 #include "blob_data_block.h"
 #include "blob_data_block_meta.h"
 #include "util/bss_lock.h"

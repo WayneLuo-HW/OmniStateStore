@@ -14,12 +14,11 @@
 
 #include <sys/stat.h>
 #include <sys/types.h>
-
 #include <mutex>
 #include <utility>
 
-#include "common/path.h"
 #include "common/path_transform.h"
+#include "common/path.h"
 
 namespace ock {
 namespace bss {

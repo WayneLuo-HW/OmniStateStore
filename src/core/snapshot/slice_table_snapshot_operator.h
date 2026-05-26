@@ -13,7 +13,6 @@
 #define BOOST_SS_SLICE_TABLE_SNAPSHOT_OPERATOR_H
 
 #include <dirent.h>
-
 #include <cerrno>
 
 #include "abstract_snapshot_operator.h"

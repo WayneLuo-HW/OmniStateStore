@@ -10,7 +10,6 @@
  */
 
 #include "blob_file_reader.h"
-
 #include "compressor_utils.h"
 
 namespace ock {

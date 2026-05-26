@@ -10,7 +10,6 @@
  */
 
 #include "full_key_util.h"
-
 #include "common/util/var_encoding_util.h"
 
 namespace ock {

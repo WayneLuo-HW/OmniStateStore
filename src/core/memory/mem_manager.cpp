@@ -9,9 +9,9 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include "mem_manager.h"
-
 #include <unistd.h>
+
+#include "mem_manager.h"
 
 namespace ock {
 namespace bss {

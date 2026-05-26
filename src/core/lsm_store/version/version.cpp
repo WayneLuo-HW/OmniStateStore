@@ -10,7 +10,6 @@
  */
 
 #include "version.h"
-
 #include "include/config.h"
 #include "version_set.h"
 

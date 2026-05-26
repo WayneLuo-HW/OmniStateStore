@@ -10,7 +10,6 @@
  */
 
 #include "primary_address_manager.h"
-
 #include "common/util/timestamp_util.h"
 #include "lsm_store/file/file_address_util.h"
 #include "lsm_store/file/file_cache_type.h"
