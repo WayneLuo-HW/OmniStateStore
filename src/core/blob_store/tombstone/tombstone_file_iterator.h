@@ -22,7 +22,7 @@ namespace bss {
 class TombstoneFileIterator : public Iterator<TombstoneRef> {
 public:
     TombstoneFileIterator(const TombstoneFileRef &tombstoneFile, const MemManagerRef &memManager)
-        : mFile(tombstoneFile), mMemManager(memManager){};
+        : mFile(tombstoneFile), mMemManager(memManager) {};
 
     bool HasNext() override
     {
@@ -161,4 +161,4 @@ using TombstoneFileIteratorRef = std::shared_ptr<TombstoneFileIterator>;
 }  // namespace bss
 }  // namespace ock
 
-#endif // BOOST_SS_TOMBSTONE_FILE_ITERATOR_H
+#endif  // BOOST_SS_TOMBSTONE_FILE_ITERATOR_H

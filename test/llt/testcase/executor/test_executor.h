@@ -28,6 +28,5 @@ public:
     void SetUp() const;
     void TearDown() const;
     static ExecutorServicePtr mService;
-
 };
 #endif
