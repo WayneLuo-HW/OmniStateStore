@@ -32,4 +32,4 @@ public:
 
 }  // namespace bss
 }  // namespace ock
-#endif // BSS_DEV_FILE_NAME_H
+#endif  // BSS_DEV_FILE_NAME_H

@@ -86,7 +86,8 @@ KeyValueRef FileSubIterator::Advance()
             if (mStartKey.IsPqKey()) {
                 auto keyFilter = [this](const Key &key) -> bool {
                     return PQBinaryDataComparator::ComparePrefix(key.PriKey().KeyData(), key.PriKey().KeyLen(),
-                    mStartKey.PriKey().KeyData(), mStartKey.PriKey().KeyLen()) != 0;
+                                                                 mStartKey.PriKey().KeyData(),
+                                                                 mStartKey.PriKey().KeyLen()) != 0;
                 };
                 mDataBlockIterator = dataBlock->Iterator(keyFilter);
             } else {

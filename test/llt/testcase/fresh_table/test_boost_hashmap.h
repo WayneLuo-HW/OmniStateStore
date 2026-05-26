@@ -18,8 +18,8 @@
 using namespace ock::bss;
 class TestBoostHashMap : public testing::Test {
 public:
-    TestBoostHashMap(){};
-    ~TestBoostHashMap(){};
+    TestBoostHashMap() {};
+    ~TestBoostHashMap() {};
     // TestCase only enter once
     static void SetUpTestCase();
     static void TearDownTestCase();

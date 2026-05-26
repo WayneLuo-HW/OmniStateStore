@@ -18,9 +18,9 @@
 using namespace ock::bss;
 class TestMemManager : public testing::Test {
 public:
-    TestMemManager(){};
+    TestMemManager() {};
 
-    ~TestMemManager(){};
+    ~TestMemManager() {};
 
     // TestCase only enter once
     static void SetUpTestCase();

@@ -30,5 +30,5 @@ CompressorRef CompressorUtils::InitCompressor(CompressAlgo &codec)
     }
     return nullptr;
 }
-}
-}
+}  // namespace bss
+}  // namespace ock

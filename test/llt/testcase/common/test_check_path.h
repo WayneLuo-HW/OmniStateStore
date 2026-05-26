@@ -60,8 +60,8 @@ public:
     }
 };
 
-}
-}
-}
+}  // namespace test
+}  // namespace bss
+}  // namespace ock
 
 #endif

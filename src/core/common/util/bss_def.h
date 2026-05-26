@@ -15,11 +15,11 @@
 namespace ock {
 namespace bss {
 #ifndef ROUND_UP
-#define ROUND_UP(x, align) (((x) + (align)-1) & ~((align)-1))
+#define ROUND_UP(x, align) (((x) + (align) - 1) & ~((align) - 1))
 #endif
 
 #ifndef ROUND_DOWN
-#define ROUND_DOWN(x, align) ((x) & ~((align)-1))
+#define ROUND_DOWN(x, align) ((x) & ~((align) - 1))
 #endif
 
 #ifndef LIKELY
@@ -31,7 +31,7 @@ namespace bss {
 #endif
 
 #define KB_UNIT (1024)
-}
-}
+}  // namespace bss
+}  // namespace ock
 
-#endif // BOOSTIO_BIO_DEF_H
+#endif  // BOOSTIO_BIO_DEF_H

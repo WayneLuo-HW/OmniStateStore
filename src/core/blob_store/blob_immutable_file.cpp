@@ -68,5 +68,5 @@ ByteBufferRef BlobImmutableFile::CreateBuffer(uint32_t size)
     }
     return byteBuffer;
 }
-}
-}
+}  // namespace bss
+}  // namespace ock

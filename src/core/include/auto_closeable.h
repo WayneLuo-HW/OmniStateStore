@@ -37,7 +37,7 @@ public:
 
     static std::atomic<uint64_t> GLOBAL_COUNT;
 };
-}
-}
+}  // namespace bss
+}  // namespace ock
 
 #endif

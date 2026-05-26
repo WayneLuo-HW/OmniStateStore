@@ -17,8 +17,8 @@
 using namespace ock::bss;
 class TestMemorySegment : public testing::Test {
 public:
-    TestMemorySegment(){};
-    ~TestMemorySegment(){};
+    TestMemorySegment() {};
+    ~TestMemorySegment() {};
     // TestCase only enter once
     static void SetUpTestCase();
     static void TearDownTestCase();

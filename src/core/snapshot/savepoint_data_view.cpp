@@ -43,7 +43,7 @@ IteratorRef<BinaryKeyValueItemRef> SavepointDataView::SavepointIterator()
 }
 
 KeyValueIteratorRef SavepointDataView::CreateSortedKeyValueIterator(
-    const std::pair<SliceTableSnapshotOperatorRef, FileStoreSnapshotOperatorRef>& tuple)
+    const std::pair<SliceTableSnapshotOperatorRef, FileStoreSnapshotOperatorRef> &tuple)
 {
     if (tuple.first == nullptr || tuple.second == nullptr) {
         LOG_ERROR("FileStore is nullptr");
@@ -52,7 +52,7 @@ KeyValueIteratorRef SavepointDataView::CreateSortedKeyValueIterator(
     auto sliceTableIterator = tuple.first->SnapshotIterator();
 
     KeyValueIteratorRef multipleFileStoreIterator = std::make_shared<MultipleFileStoreIterator>(this, tuple.second,
-        false);
+                                                                                                false);
     auto result = std::make_shared<SortedKeyValueMergingIterator>();
     result->Init(sliceTableIterator, multipleFileStoreIterator, mMemManager, true,
                  FileProcHolder::FILE_STORE_SAVEPOINT);
@@ -63,8 +63,8 @@ KeyValueIteratorRef SavepointDataView::BuildFileStoreSnapshotIterator(const LsmS
 {
     VersionPtr version = lsmStore->GetVersionForSnapshot(mSnapshotId);
     if (version == nullptr) {
-        LOG_ERROR("Can't find version for savepoint:" << mSnapshotId << ", lsmStore:"
-                                                      << lsmStore->GetFileStoreId()->ToString());
+        LOG_ERROR("Can't find version for savepoint:" << mSnapshotId
+                                                      << ", lsmStore:" << lsmStore->GetFileStoreId()->ToString());
         return {};
     }
     return lsmStore->IteratorForSavepoint(version, isPQ);

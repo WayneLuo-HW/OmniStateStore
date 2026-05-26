@@ -42,11 +42,11 @@ enum class AllocatorCacheTierPolicy : int16_t {
  * @brief Allocator options
  */
 struct AllocatorOptions {
-    uintptr_t address = 0;                     /* base address of large range of memory for allocator */
-    uint64_t size = 0;                         /* size of large memory chuck */
-    uint32_t minBlockSize = 0;                 /* min size of block can be allocated from allocator */
+    uintptr_t address = 0;                   /* base address of large range of memory for allocator */
+    uint64_t size = 0;                       /* size of large memory chuck */
+    uint32_t minBlockSize = 0;               /* min size of block can be allocated from allocator */
     uint32_t bucketCount = NO_8192;          /* default size of hash bucket */
-    bool alignedAddress = false;               /* force to align the memory block allocated */
+    bool alignedAddress = false;             /* force to align the memory block allocated */
     uint16_t cacheTierCount = NO_8;          /* for DYNAMIC_SIZE_WITH_CACHE only */
     uint16_t cacheBlockCountPerTier = NO_16; /* for DYNAMIC_SIZE_WITH_CACHE only */
     AllocatorCacheTierPolicy cacheTierPolicy = AllocatorCacheTierPolicy::TIER_TIMES; /* tier policy */
@@ -118,7 +118,7 @@ public:
      * It's suggested to be called even if you are not using memory protection currently,
      * in case you may miss this once you turn memory protection on in the future.
      */
-    virtual void Destroy(){};
+    virtual void Destroy() {};
 };
 
 using AllocatorPtr = Ref<Allocator>;
@@ -168,6 +168,6 @@ private:
     uint64_t mBigBlockSize;
     std::list<uintptr_t> mBigList;
 };
-}
-}
-#endif // BOOST_SS_ALLOCATOR_H
+}  // namespace bss
+}  // namespace ock
+#endif  // BOOST_SS_ALLOCATOR_H

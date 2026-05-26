@@ -23,7 +23,7 @@ std::mutex FileIdGenerator::mMutex;
 
 uint32_t FileIdRecorder::mCardinality = 0;
 uint32_t FileIdRecorder::mMaxAllowedUniqueID = 0;
-std::atomic<bool> FileIdRecorder::isInitialized { false };
+std::atomic<bool> FileIdRecorder::isInitialized{ false };
 std::vector<bool> FileIdRecorder::mUsedFileUniqueIDs;
 
 FileIdRef FileIdGenerator::Generate()

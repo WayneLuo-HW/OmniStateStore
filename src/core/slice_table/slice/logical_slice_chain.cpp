@@ -84,7 +84,7 @@ BResult LogicalSliceChainImpl::Initialize(
 }
 
 IOResult LogicalSliceChainImpl::Get(const Key &key, Value &value, BlobValueTransformFunc getFromBlobFunc,
-    BoostNativeMetricPtr &metricPtr)
+                                    BoostNativeMetricPtr &metricPtr)
 {
     bool found;
     // 1. get from slice chain.

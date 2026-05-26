@@ -82,6 +82,6 @@ TEST_F(TestCheckPath, test_kv_helper_check_path_valid)
     std::string noExistPath2 = "file://" + noExistPath;
     ASSERT_EQ(CheckPathValid(noExistPath2), false);
 }
-}
-}
-}
+}  // namespace test
+}  // namespace bss
+}  // namespace ock

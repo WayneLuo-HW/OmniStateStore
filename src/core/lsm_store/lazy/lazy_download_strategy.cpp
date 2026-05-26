@@ -96,9 +96,7 @@ void LazyDownloadRestore::BatchDownloadThenMigrate(std::vector<FileHolderRef> &f
 
 FileInfoRef LazyDownloadStrategy::Download(RestoreFileInfo &restoreFileInfo, const PathRef &localPath)
 {
-    std::function<std::string()> function = [&localPath]() -> std::string {
-        return localPath->Name();
-    };
+    std::function<std::string()> function = [&localPath]() -> std::string { return localPath->Name(); };
     FileInfoRef fileInfo = mLocalFileManager->AllocateFile(function);
     if (fileInfo == nullptr) {
         LOG_ERROR("Allocate local file fail!");
@@ -153,9 +151,9 @@ void LazyDownloadRestore::UpdateMetric()
         return;
     }
     if ((*mMetricPtrAddr) != nullptr && (*mMetricPtrAddr)->IsRestoreMetricEnabled()) {
-        mLazyDownloadEndTime = std::chrono::duration_cast<std::chrono::milliseconds>(
-                                   std::chrono::system_clock::now().time_since_epoch())
-                                   .count();
+        mLazyDownloadEndTime =
+            std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch())
+                .count();
         if (mLazyDownloadEndTime > mLazyDownloadStartTime) {
             (*mMetricPtrAddr)->SetLazyDownloadTime(mLazyDownloadEndTime - mLazyDownloadStartTime);
         } else {

@@ -203,7 +203,7 @@ public:
     void AddSliceForDeleteKv(std::vector<KVPair> &kvList)
     {
         std::map<SliceIndexContextRef, std::vector<KVPair>> contextMap;
-        for (auto iter:kvList) {
+        for (auto iter : kvList) {
             Value value;
             value.Init(DELETE, 0, nullptr, value.SeqId(), nullptr);
             auto kvPair = KVPair(iter.first, value);

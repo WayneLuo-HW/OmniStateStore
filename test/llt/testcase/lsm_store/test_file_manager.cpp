@@ -30,7 +30,7 @@ TEST_F(TestFileManager, test_allocate_file_return_ok)
     ConfigRef config = std::make_shared<Config>();
     config->mLocalPath = localBasePath;
     config->mBackendUID = fileName;
-    BoostNativeMetricPtr* metric = nullptr;
+    BoostNativeMetricPtr *metric = nullptr;
     FileCacheFactoryRef cacheFactory = std::make_shared<FileCacheFactory>(config, nullptr, metric);
     FileDirectoryRef fileDirectory =
         std::make_shared<FileDirectory>(cacheFactory->GetLocalFileManager()->GetBasePath());

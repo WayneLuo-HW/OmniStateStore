@@ -49,8 +49,8 @@ public:
     {
         RETURN_INVALID_PARAM_AS_NULLPTR(buffer);
         if (UNLIKELY(mFd < 0)) {
-            LOG_ERROR("Read failed, file:" << mFilePath->ExtractFileName()
-                                           << ", offset:" << offset << ", count:" << count);
+            LOG_ERROR("Read failed, file:" << mFilePath->ExtractFileName() << ", offset:" << offset
+                                           << ", count:" << count);
             return BSS_ERR;
         }
         ssize_t result = pread(mFd, buffer, count, offset);
@@ -82,8 +82,8 @@ public:
     {
         RETURN_INVALID_PARAM_AS_NULLPTR(buffer);
         if (UNLIKELY(mFd < 0)) {
-            LOG_ERROR("Write failed, file:" << mFilePath->ExtractFileName()
-                                            << ", offset:" << offset << ", count:" << count);
+            LOG_ERROR("Write failed, file:" << mFilePath->ExtractFileName() << ", offset:" << offset
+                                            << ", count:" << count);
             return BSS_ERR;
         }
         ssize_t result = pwrite(mFd, buffer, count, offset);

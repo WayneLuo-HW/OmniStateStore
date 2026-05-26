@@ -127,7 +127,6 @@ std::vector<FileMetaDataRef> Level::GetFilesContainingStateId(uint32_t stateId)
     return result;
 }
 
-
 bool Level::IsPrefixKeyWithinFile(const FileMetaDataRef &fileMetaData, const Key &prefixKey)
 {
     FullKeyRef smallest = fileMetaData->GetSmallest();

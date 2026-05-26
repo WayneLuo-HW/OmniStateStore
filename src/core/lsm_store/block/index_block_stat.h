@@ -19,7 +19,6 @@ namespace ock {
 namespace bss {
 class IndexBlockStat {
 public:
-
     inline uint32_t GetTotalIndexBlockSize() const
     {
         return mTotalIndexBlockSize;

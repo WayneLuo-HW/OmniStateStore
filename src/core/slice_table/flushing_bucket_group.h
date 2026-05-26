@@ -36,8 +36,7 @@ private:
 
 class FlushingBucketGroup {
 public:
-    BResult Initialize(std::vector<SliceScore> &list, uint32_t bucketGroupId,
-                       const FullSortEvictorRef &evictor,
+    BResult Initialize(std::vector<SliceScore> &list, uint32_t bucketGroupId, const FullSortEvictorRef &evictor,
                        const FlushQueueForBucketGroupRef &flushQueueForBucketGroup);
 
     Ref<FlushingBucketGroupIterator> Iterator();
