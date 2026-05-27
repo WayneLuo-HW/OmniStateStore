@@ -19,8 +19,8 @@
 #define private public
 #define protected public
 
-#include "generator.h"
 #include "test_lsm_store.h"
+#include "generator.h"
 
 #undef private
 #undef protected

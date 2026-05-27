@@ -9,13 +9,13 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include "test_slice_table_iterator.h"
+#include "test_utils.h"
 
 #include <unistd.h>
 
 #include <map>
 
-#include "test_utils.h"
+#include "test_slice_table_iterator.h"
 
 using namespace ock::bss;
 

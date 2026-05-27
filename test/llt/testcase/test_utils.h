@@ -23,8 +23,8 @@
 #define private public
 #define protected public
 
-#include "../ut_main.h"
 #include "include/bss_types.h"
+#include "../ut_main.h"
 
 namespace ock {
 namespace bss {

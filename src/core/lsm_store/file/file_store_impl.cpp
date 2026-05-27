@@ -9,17 +9,17 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include "file_store_impl.h"
+#include "binary/query_binary.h"
 
 #include <algorithm>
 #include <vector>
 
-#include "binary/query_binary.h"
 #include "common/path_transform.h"
 #include "common/util/seq_generator.h"
 #include "file_address_util.h"
 #include "file_info.h"
 #include "lsm_store/version/version_meta_serializer.h"
+#include "file_store_impl.h"
 
 namespace ock {
 namespace bss {

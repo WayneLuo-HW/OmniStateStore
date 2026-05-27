@@ -17,8 +17,8 @@
 #include <vector>
 
 #include "binary/byte_buffer.h"
-#include "blob_data_block_meta.h"
 #include "util/bss_lock.h"
+#include "blob_data_block_meta.h"
 
 namespace ock {
 namespace bss {

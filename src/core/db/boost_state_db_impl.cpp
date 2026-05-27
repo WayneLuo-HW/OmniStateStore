@@ -9,16 +9,16 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include "boost_state_db_impl.h"
+#include "boost_state_dbgroup.h"
 
 #include <atomic>
 #include <iostream>
 
-#include "boost_state_dbgroup.h"
 #include "common/bss_log.h"
+#include "snapshot/snapshot_manager.h"
 #include "kv_table/kv_table_factory.h"
 #include "snapshot/restore_operator.h"
-#include "snapshot/snapshot_manager.h"
+#include "boost_state_db_impl.h"
 
 namespace ock {
 namespace bss {

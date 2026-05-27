@@ -16,8 +16,8 @@
 #include <mutex>
 #include <vector>
 
-#include "binary/byte_buffer.h"
 #include "mem_manager.h"
+#include "binary/byte_buffer.h"
 
 namespace ock {
 namespace bss {

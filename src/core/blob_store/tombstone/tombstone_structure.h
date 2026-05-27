@@ -14,8 +14,8 @@
 
 #include <cstdint>
 
-#include "bss_log.h"
 #include "tombstone.h"
+#include "bss_log.h"
 
 namespace ock {
 namespace bss {

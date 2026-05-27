@@ -41,8 +41,8 @@
 #define private public
 #define protected public
 
-#include "../fuzz_main.h"
 #include "include/bss_types.h"
+#include "../fuzz_main.h"
 
 namespace ock {
 namespace bss {

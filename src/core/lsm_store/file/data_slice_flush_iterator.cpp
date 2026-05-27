@@ -9,11 +9,11 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include "data_slice_flush_iterator.h"
+#include "include/bss_types.h"
 
 #include <algorithm>
 
-#include "include/bss_types.h"
+#include "data_slice_flush_iterator.h"
 
 namespace ock {
 namespace bss {
