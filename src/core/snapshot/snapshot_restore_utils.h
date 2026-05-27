@@ -13,6 +13,7 @@
 #define BOOST_SS_SNAPSHOT_RESTORE_UTILS_H
 
 #include <sys/stat.h>
+
 #include <cerrno>
 #include <cstring>
 #include <iostream>

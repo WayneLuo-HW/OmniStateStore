@@ -12,12 +12,12 @@
 #ifndef BOOST_SS_SKIPLIST_H
 #define BOOST_SS_SKIPLIST_H
 
-#include <iostream>
-#include <vector>
-#include <random>
-#include <memory>
 #include <algorithm>
+#include <iostream>
+#include <memory>
+#include <random>
 #include <stdexcept>
+#include <vector>
 
 #include "fixed_size_memory_pool.h"
 #include "memory_segment.h"

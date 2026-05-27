@@ -14,11 +14,11 @@
 
 #include <list>
 
-#include "util/bss_lock.h"
-#include "include/bss_types.h"
 #include "common/bss_log.h"
 #include "include/bss_err.h"
+#include "include/bss_types.h"
 #include "include/ref.h"
+#include "util/bss_lock.h"
 
 namespace ock {
 namespace bss {
@@ -118,7 +118,7 @@ public:
      * It's suggested to be called even if you are not using memory protection currently,
      * in case you may miss this once you turn memory protection on in the future.
      */
-    virtual void Destroy() {};
+    virtual void Destroy(){};
 };
 
 using AllocatorPtr = Ref<Allocator>;
@@ -138,7 +138,7 @@ public:
 
     BResult Free(uintptr_t address) override;
 
-    void Destroy() override {};
+    void Destroy() override{};
 };
 
 class MultiAllocator : public Allocator {

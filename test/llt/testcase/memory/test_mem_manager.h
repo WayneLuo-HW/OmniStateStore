@@ -12,15 +12,15 @@
 #ifndef BOOST_SS_TEST_MEM_MANAGER_H
 #define BOOST_SS_TEST_MEM_MANAGER_H
 
-#include "memory/mem_manager.h"
 #include "gtest/gtest.h"
+#include "memory/mem_manager.h"
 
 using namespace ock::bss;
 class TestMemManager : public testing::Test {
 public:
-    TestMemManager() {};
+    TestMemManager(){};
 
-    ~TestMemManager() {};
+    ~TestMemManager(){};
 
     // TestCase only enter once
     static void SetUpTestCase();

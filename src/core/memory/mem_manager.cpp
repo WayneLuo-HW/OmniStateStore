@@ -9,9 +9,9 @@
  * See the Mulan PSL v2 for more details.
  */
 
-#include <unistd.h>
-
 #include "mem_manager.h"
+
+#include <unistd.h>
 
 namespace ock {
 namespace bss {
@@ -246,7 +246,8 @@ void MemManager::PrintUsage()
 {
     LOG_WARN("ID:" << this << " [File used:" << mTypeCurrentSize[NO_0].load()
                    << ",Fresh used:" << mTypeCurrentSize[NO_1].load() << ",Slice used:" << mTypeCurrentSize[NO_2].load()
-                   << ",Heap Used:" << mHeapUsedSize.load() << "]" << " Slot:" << mTaskSlotFlag);
+                   << ",Heap Used:" << mHeapUsedSize.load() << "]"
+                   << " Slot:" << mTaskSlotFlag);
 }
 
 BResult MemManager::AddDbRefCount()

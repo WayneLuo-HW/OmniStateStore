@@ -11,9 +11,10 @@
 
 #ifndef BLOB_FILE_GROUP_MANAGER_H
 #define BLOB_FILE_GROUP_MANAGER_H
+#include <binary/value/value.h>
+
 #include <vector>
 
-#include <binary/value/value.h>
 #include "blob_file_group.h"
 
 namespace ock {

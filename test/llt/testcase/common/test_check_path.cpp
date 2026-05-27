@@ -10,6 +10,7 @@
  */
 
 #include "test_check_path.h"
+
 #include "common/path_transform.h"
 #include "jni/kv_helper.h"
 

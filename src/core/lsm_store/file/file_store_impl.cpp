@@ -9,6 +9,8 @@
  * See the Mulan PSL v2 for more details.
  */
 
+#include "file_store_impl.h"
+
 #include <algorithm>
 #include <vector>
 
@@ -18,7 +20,6 @@
 #include "file_address_util.h"
 #include "file_info.h"
 #include "lsm_store/version/version_meta_serializer.h"
-#include "file_store_impl.h"
 
 namespace ock {
 namespace bss {

@@ -10,6 +10,7 @@
  */
 
 #include "index_block_writer.h"
+
 #include "binary/lsm_binary.h"
 #include "block_meta.h"
 #include "common/util/var_encoding_util.h"

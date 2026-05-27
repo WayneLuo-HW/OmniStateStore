@@ -9,6 +9,8 @@
  * See the Mulan PSL v2 for more details.
  */
 
+#include "test_file_manager.h"
+
 #include <iostream>
 #include <random>
 #include <vector>
@@ -19,7 +21,6 @@
 #include "lsm_store/file/file_cache_factory.h"
 #include "lsm_store/file/file_factory.h"
 #include "lsm_store/file/file_name.h"
-#include "test_file_manager.h"
 
 using namespace ock::bss;
 

@@ -12,9 +12,10 @@
 #ifndef BLOB_IMMUTABLE_FILE_H
 #define BLOB_IMMUTABLE_FILE_H
 
+#include <config.h>
+
 #include <memory>
 
-#include <config.h>
 #include "blob_file_meta.h"
 #include "blob_file_reader.h"
 #include "block/block_cache.h"

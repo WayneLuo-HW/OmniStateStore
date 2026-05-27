@@ -14,18 +14,19 @@
 
 #include <dirent.h>
 #include <ftw.h>
+
+#include <cerrno>
 #include <filesystem>
 #include <iostream>
-#include <cerrno>
 
-#include "gtest/gtest.h"
+#include "../fuzz_main.h"
 #include "common/bss_log.h"
+#include "gtest/gtest.h"
+#include "hash.h"
 #include "include/boost_state_db.h"
 #include "include/boost_state_table.h"
 #include "slice_table/slice_table.h"
-#include "../fuzz_main.h"
 #include "test_utils.h"
-#include "hash.h"
 
 namespace ock {
 namespace bss {
@@ -437,7 +438,8 @@ public:
             return false;
         }
 
-        struct stat s{};
+        struct stat s {
+        };
         // The path has been checked before, it is readable and exists.
         if (lstat(realPath, &s) != 0) {
             LOG_ERROR("Failed to get the inputPath stat, path: " << PathTransform::ExtractFileName(inputPath));

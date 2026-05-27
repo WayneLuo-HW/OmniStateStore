@@ -22,7 +22,7 @@ namespace bss {
 class TombstoneFileIterator : public Iterator<TombstoneRef> {
 public:
     TombstoneFileIterator(const TombstoneFileRef &tombstoneFile, const MemManagerRef &memManager)
-        : mFile(tombstoneFile), mMemManager(memManager) {};
+        : mFile(tombstoneFile), mMemManager(memManager){};
 
     bool HasNext() override
     {

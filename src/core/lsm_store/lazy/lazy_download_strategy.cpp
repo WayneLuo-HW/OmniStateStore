@@ -9,11 +9,12 @@
  * See the Mulan PSL v2 for more details.
  */
 
+#include "lazy_download_strategy.h"
+
 #include <memory>
 
 #include "lazy_download_task.h"
 #include "lsm_store/file/file_address_util.h"
-#include "lazy_download_strategy.h"
 
 namespace ock {
 namespace bss {

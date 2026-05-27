@@ -165,7 +165,8 @@ public:
 };
 using NsKVTableRef = std::shared_ptr<NsKVTable>;
 
-class KMapTable : public AbstractKMapTable {};
+class KMapTable : public AbstractKMapTable {
+};
 using KMapTableRef = std::shared_ptr<KMapTable>;
 
 class NsKMapTable : public AbstractKMapTable {
@@ -202,7 +203,8 @@ private:
 };
 using AbstractKListTableRef = std::shared_ptr<AbstractKListTable>;
 
-class KListTable : public AbstractKListTable {};
+class KListTable : public AbstractKListTable {
+};
 using KListTableRef = std::shared_ptr<KListTable>;
 
 class NsKListTable : public AbstractKListTable {

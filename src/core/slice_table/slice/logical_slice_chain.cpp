@@ -10,6 +10,7 @@
  */
 
 #include "logical_slice_chain.h"
+
 #include "blob_store/blob_store.h"
 #include "common/bss_log.h"
 

@@ -8,13 +8,13 @@
  * MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
  * See the Mulan PSL v2 for more details.
  */
+#include "fresh_table.h"
+
 #include <algorithm>
 #include <iostream>
 #include <memory>
 #include <stdexcept>
 #include <utility>
-
-#include "fresh_table.h"
 
 namespace ock {
 namespace bss {

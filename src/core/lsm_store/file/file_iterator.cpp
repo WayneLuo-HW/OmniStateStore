@@ -10,6 +10,7 @@
  */
 
 #include "file_iterator.h"
+
 #include "lsm_store/block/data_block.h"
 
 namespace ock {

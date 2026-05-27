@@ -10,6 +10,7 @@
  */
 
 #include "slice_table_snapshot.h"
+
 #include "flushing_bucket_group.h"
 #include "snapshot_sync_task.h"
 

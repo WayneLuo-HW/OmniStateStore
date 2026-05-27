@@ -10,6 +10,7 @@
  */
 
 #include "compressor_utils.h"
+
 #include "lz4_interface.h"
 
 namespace ock {

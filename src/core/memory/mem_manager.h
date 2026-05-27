@@ -34,7 +34,7 @@ constexpr size_t MEM_TYPE_NUM = static_cast<size_t>(MemoryType::MEM_TYPE_BUTT);
 
 class MemManager : public Referable {
 public:
-    explicit MemManager(AllocatorType type) : mAllocatorType(type), mInitialized(false) {};
+    explicit MemManager(AllocatorType type) : mAllocatorType(type), mInitialized(false){};
 
     ~MemManager() override
     {

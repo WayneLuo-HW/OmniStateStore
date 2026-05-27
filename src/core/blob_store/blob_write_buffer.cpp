@@ -10,7 +10,9 @@
  */
 
 #include "blob_write_buffer.h"
+
 #include <bss_types.h>
+
 #include "flush_blob_data_block_runable.h"
 
 namespace ock {

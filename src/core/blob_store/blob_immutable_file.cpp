@@ -10,6 +10,7 @@
  */
 
 #include "blob_immutable_file.h"
+
 #include "blob_index_block.h"
 
 namespace ock {

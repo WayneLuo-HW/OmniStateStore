@@ -9,11 +9,12 @@
  * See the Mulan PSL v2 for more details.
  */
 
+#include "boost_state_dbgroup_impl.h"
+
 #include <utility>
 
-#include "boost_state_dbgroup.h"
 #include "boost_state_db_impl.h"
-#include "boost_state_dbgroup_impl.h"
+#include "boost_state_dbgroup.h"
 
 namespace ock {
 namespace bss {

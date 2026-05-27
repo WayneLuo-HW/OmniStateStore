@@ -20,11 +20,11 @@
 namespace ock {
 namespace bss {
 #ifndef ROUND_UP
-#define ROUND_UP(x, align) (((x) + (align) - 1) & ~((align) - 1))
+#define ROUND_UP(x, align) (((x) + (align)-1) & ~((align)-1))
 #endif
 
 #ifndef ROUND_DOWN
-#define ROUND_DOWN(x, align) ((x) & ~((align) - 1))
+#define ROUND_DOWN(x, align) ((x) & ~((align)-1))
 #endif
 
 #ifndef LIKELY
@@ -56,7 +56,7 @@ namespace bss {
 
 #define KB_UNIT (1024)
 
-#define POWER_OF_2(x) ((((x) - 1) & (x)) == 0)
+#define POWER_OF_2(x) ((((x)-1) & (x)) == 0)
 
 #define FLOAT_MAX_VALUE std::numeric_limits<float>::max()
 #define DOUBLE_MAX_VALUE std::numeric_limits<double>::max()
