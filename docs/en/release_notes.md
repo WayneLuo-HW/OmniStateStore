@@ -12,11 +12,11 @@
     </tr>
     <tr>
       <td style="text-align: left;">Product Version</td>
-      <td style="text-align: left;">26.0.0</td>
+      <td style="text-align: left;">26.1.0</td>
     </tr>
     <tr>
       <td style="text-align: left;">Software Name and Version</td>
-      <td style="text-align: left;">OmniStateStore 1.2.0</td>
+      <td style="text-align: left;">OmniStateStore 1.3.0</td>
     </tr>
   </tbody>
 </table>
@@ -150,9 +150,9 @@ The software packages, release documents, and product documents have been scanne
 </font>
 
 ## Version Updates
-## V1.2.0
+## V1.3.0
 ### Change Description
-<font size=3>The current version aims to address poor I/O performance in big data scenarios by enhancing Flink's efficiency in using RocksDB and overall I/O operations. The architecture of version 1.2.0 has been revised and is independent of versions 1.1.0 and 1.0.0. The new features include:</font>
+<font size=3>The current version aims to address poor I/O performance in big data scenarios by enhancing Flink's efficiency in using RocksDB and overall I/O operations. The architecture of version 1.3.0 has been revised and is independent of versions 1.1.0 and 1.0.0. The new features include:</font>
 
 ### New Features
 <font size=3>
@@ -235,7 +235,7 @@ The software packages, release documents, and product documents have been scanne
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left;">1.2.0 Release Notes</td>
+      <td style="text-align: left;">1.3.0 Release Notes</td>
       <td style="text-align: left;">Provides OmniStateStore version update and release information.</td>
       <td style="text-align: left;">Open-source repository</td>
     </tr>

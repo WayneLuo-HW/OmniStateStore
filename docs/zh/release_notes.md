@@ -12,11 +12,11 @@
     </tr>
     <tr>
       <td style="text-align: left;">产品版本</td>
-      <td style="text-align: left;">26.0.0</td>
+      <td style="text-align: left;">26.1.0</td>
     </tr>
     <tr>
       <td style="text-align: left;">软件名称和版本</td>
-      <td style="text-align: left;">OmniStateStore 1.2.0</td>
+      <td style="text-align: left;">OmniStateStore 1.3.0</td>
     </tr>
   </tbody>
 </table>
@@ -154,7 +154,7 @@
 ## 版本更新情况说明
 ## V1.3.0
 ### 更新说明
-<font size=3> 当前版本旨在解决大数据场景下，状态压缩/解压缩CPU占比高的问题，降低状态compaction开销，提升Flink应用端到端吞吐。1.3.0版本基于1.2.0版本演进，主要新增特性如下：</font>
+<font size=3> 当前版本旨在解决大数据场景下，状态压缩/解压缩CPU占比高的问题，降低状态compaction开销，提升Flink应用端到端吞吐。1.3.0版本基于1.3.0版本演进，主要新增特性如下：</font>
 
 ### 新增特性
 <font size=3>
@@ -178,9 +178,9 @@
 ### 遗留问题
 <font size=3> 无 </font>
 
-## V1.2.0
+## V1.3.0
 ### 更新说明
-<font size=3> 当前版本旨在解决大数据场景下，针对大状态下IO性能较差的问题，优化Flink对RocksDB的使用效率，提升Flink的IO性能。1.2.0版本进行了架构调整，与1.1.0以及1.0.0相互独立，主要新增特性如下： </font>
+<font size=3> 当前版本旨在解决大数据场景下，针对大状态下IO性能较差的问题，优化Flink对RocksDB的使用效率，提升Flink的IO性能。1.3.0版本进行了架构调整，与1.1.0以及1.0.0相互独立，主要新增特性如下： </font>
 
 ### 新增特性
 <font size=3>
@@ -269,7 +269,7 @@
   </thead>
   <tbody>
     <tr>
-      <td style="text-align: left;">1.2.0 版本说明书</td>
+      <td style="text-align: left;">1.3.0 版本说明书</td>
       <td style="text-align: left;">提供OmniStateStore的版本更新内容与发布说明。</td>
       <td style="text-align: left;">开源仓</td>
     </tr>

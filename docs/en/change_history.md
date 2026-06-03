@@ -9,7 +9,7 @@
 <tbody>
   <tr>
     <td>2026-03-30</td>
-    <td>This issue is the third official release.<br>Released OmniStateStore 1.2.0: <br>This version integrates Flink and RocksDB as plugins to improve the performance of Flink stateful test cases. It introduces lightweight modifications to Flink. By leveraging state caching and filtering techniques, it reduces Flink's access to RocksDB and improves I/O performance for stateful workloads. The architecture of version 1.2.0 has been revised and is independent of versions 1.1.0 and 1.0.0.</td>
+    <td>This issue is the third official release.<br>Released OmniStateStore 1.3.0: <br>This version integrates Flink and RocksDB as plugins to improve the performance of Flink stateful test cases. It introduces lightweight modifications to Flink. By leveraging state caching and filtering techniques, it reduces Flink's access to RocksDB and improves I/O performance for stateful workloads. The architecture of version 1.3.0 has been revised and is independent of versions 1.1.0 and 1.0.0.</td>
   </tr>
   <tr>
     <td>2025-12-30</td>
