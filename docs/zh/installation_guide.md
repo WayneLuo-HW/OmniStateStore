@@ -117,10 +117,11 @@
 ### 安装JDK
 <font size=3>
 
-1. 下载[JDK软件包](https://oraclelinux.pkgs.org/8/ol8-appstream-aarch64/java-1.8.0-openjdk-1.8.0.482.b08-1.0.1.el8.aarch64.rpm.html)。
+1. 下载[JDK主包](https://oraclelinux.pkgs.org/8/ol8-appstream-aarch64/java-1.8.0-openjdk-1.8.0.482.b08-1.0.1.el8.aarch64.rpm.html)和[JDK依赖包](https://oraclelinux.pkgs.org/8/ol8-appstream-aarch64/java-1.8.0-openjdk-devel-1.8.0.482.b08-1.0.1.el8.aarch64.rpm.html)。
 
 2. 进入安装包的存放目录，执行以下命令安装JDK软件包。
 ```
+sudo yum localinstall java-1.8.0-openjdk-devel-1.8.0.482.b08-1.0.1.el8.aarch64.rpm
 sudo yum localinstall java-1.8.0-openjdk-1.8.0.482.b08-1.0.1.el8.aarch64.rpm
   
 ```
