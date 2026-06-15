@@ -112,14 +112,14 @@
  	 
 1. 进入物理机的`/usr/local`目录并下载bisheng-jdk-8u342-linux-aarch64.tar.gz。
  	 
-```bash
+```shell
 cd /usr/local
 wget --no-check-certificate https://mirror.iscas.ac.cn/kunpeng/archive/compiler/bisheng_jdk/bisheng-jdk-8u342-linux-aarch64.tar.gz
 ```
  	 
 2. 进入`/usr/local`目录并解压bisheng-jdk-8u342-linux-aarch64.tar.gz，且将解压后的JDK目录的所属用户、所属用户组变更为`root`。
  	 
-```bash
+```shell
 tar -zxvf bisheng-jdk-8u342-linux-aarch64.tar.gz
 chown -R root /usr/local/bisheng-jdk1.8.0_342
 chgrp -R root /usr/local/bisheng-jdk1.8.0_342
