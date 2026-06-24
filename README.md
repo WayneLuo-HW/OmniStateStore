@@ -171,3 +171,4 @@ OmniStateStore由华为公司的下列部门联合贡献：
 OmniStateStore的使用许可证，具体请参见[LICENSE](zh-cn_topic_0000002547298197.md)文件。
 
 docs目录下的文档适用CC-BY 4.0许可证，具体请参见[LICENSE](zh-cn_topic_0000002547298197.md)文件。
+<!-- TTFHW CI-timing test, no-op line, closed unmerged -->
